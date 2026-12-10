@@ -79,7 +79,7 @@ Image: [`docker/dev/Dockerfile`](docker/dev/Dockerfile) (Python 3.13 + `ruamel`/
 
 **Format-Discovery:** aus dem Templater-`pruefi/`-Output (Templater ist die maßgebliche Format-Quelle). Formate, die nur noch in den Process-Repos liegen, werden übersprungen.
 
-**Auth:** `ID_RSA` (SSH-Deploy-Key) für die privaten Checkouts + den Templater-Image-Build-Arg; `GITHUB_TOKEN` für den Self-Push auf die `v<format>`-Branches. Kein ECR/IAM (der Translator wird aus Source gebaut).
+**Auth:** `ID_RSA` (SSH-Deploy-Key) für die privaten Checkouts und als Datei (`ID_RSA_PATH`) für den Bind-Mount im Templater-Dev-Container; als Image-Build-Arg nur noch für ältere `templater_ref` (entfällt mit MACO-14931). `GITHUB_TOKEN` für den Self-Push auf die `v<format>`-Branches. Kein ECR/IAM (der Translator wird aus Source gebaut).
 
 **PR-Gate** [`​.github/workflows/openapi_lint.yaml`](.github/workflows/openapi_lint.yaml): PRs gegen `main` → `pytest scripts/tests`; PRs gegen `v*` → `$ref`-Check + vacuum-Lint.
 

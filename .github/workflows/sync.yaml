@@ -16,7 +16,8 @@ name: Sync BO4E API Doc Resources
 # extension + composer + vacuum, bind-mounting the repo to the host) — the same
 # org-approved pattern the templater CI uses. `shivammathur/setup-php` is NOT on
 # the org action allow-list, so building that image is the supported route.
-# Auth = ID_RSA (SSH deploy key) for private checkouts + the image build arg;
+# Auth = ID_RSA (SSH deploy key) for private checkouts and, as a key file, for
+# the dev container's bind mount (image build arg only for older templater refs);
 # GITHUB_TOKEN for the self-push to v<format> branches.
 
 on:
@@ -60,15 +61,19 @@ jobs:
             echo "processes=${{ inputs.processes_ref }}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Make ID_RSA available (image build arg)
+      # ID_RSA in GITHUB_ENV is the build arg of older templater refs; drop it with MACO-14931.
+      - name: Make ID_RSA available (key file + legacy build arg)
         env:
           ID_RSA: ${{ secrets.ID_RSA }}
         run: |
           if [ -z "${ID_RSA}" ]; then
-            echo "::error::ID_RSA secret is empty — templater image build + private checkouts will fail." >&2
+            echo "::error::ID_RSA secret is empty — templater setup + private checkouts will fail." >&2
             exit 1
           fi
+          key_file="${RUNNER_TEMP}/templater_id_rsa"
+          (umask 077 && echo "${ID_RSA}" | tr -d '\r' > "${key_file}")
           {
+            echo "ID_RSA_PATH=${key_file}"
             echo "ID_RSA<<__EOF__"
             echo "${ID_RSA}"
             echo "__EOF__"
