@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: PI_55072
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55072:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_55072__stammdaten'
+      required:
+        - stammdaten
+    PI_55072__stammdaten:
+      type: object
+      properties:
+        BILANZIERUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55072__stammdaten__BILANZIERUNG'
+        SUMMENZEITREIHE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55072__stammdaten__SUMMENZEITREIHE'
+      required:
+        - BILANZIERUNG
+        - SUMMENZEITREIHE
+    PI_55072__stammdaten__BILANZIERUNG:
+      type: object
+      properties:
+        bilanzierungsende:
+          $ref: '../../../bo4e/fields/bo/Bilanzierung/bilanzierungsende.yaml#/components/schemas/bilanzierungsende'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+159
+      required:
+        - bilanzierungsende
+    PI_55072__stammdaten__SUMMENZEITREIHE:
+      type: object
+      properties:
+        bilanzierungsgebiet:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/bilanzierungsgebiet.yaml#/components/schemas/bilanzierungsgebiet'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+Z20
+        bilanzkreis:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/bilanzkreis.yaml#/components/schemas/bilanzkreis'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+Z19
+        zeitreihenart:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zeitreihenart.yaml#/components/schemas/zeitreihenart'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22
+        zeitreihentyp:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zeitreihentyp.yaml#/components/schemas/zeitreihentyp'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+15++Z21.CAV
+      required:
+        - bilanzkreis
+        - zeitreihenart
+        - zeitreihentyp

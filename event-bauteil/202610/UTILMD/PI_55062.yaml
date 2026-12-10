@@ -1,0 +1,109 @@
+openapi: 3.1.0
+info:
+  title: PI_55062
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55062:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_55062__stammdaten'
+      required:
+        - stammdaten
+    PI_55062__stammdaten:
+      type: object
+      properties:
+        BILANZIERUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55062__stammdaten__BILANZIERUNG'
+        SUMMENZEITREIHE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55062__stammdaten__SUMMENZEITREIHE'
+      required:
+        - BILANZIERUNG
+        - SUMMENZEITREIHE
+    PI_55062__stammdaten__BILANZIERUNG:
+      type: object
+      properties:
+        bilanzierungsbeginn:
+          $ref: '../../../bo4e/fields/bo/Bilanzierung/bilanzierungsbeginn.yaml#/components/schemas/bilanzierungsbeginn'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+158
+      required:
+        - bilanzierungsbeginn
+    PI_55062__stammdaten__SUMMENZEITREIHE:
+      type: object
+      properties:
+        bezeichnung:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/bezeichnung.yaml#/components/schemas/bezeichnung'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++ZB4.CAV
+        bezugszeitraum:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/bezugszeitraum.yaml#/components/schemas/bezugszeitraum'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++ZB6.CAV
+        bilanzierungsgebiet:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/bilanzierungsgebiet.yaml#/components/schemas/bilanzierungsgebiet'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+Z20
+        bilanzkreis:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/bilanzkreis.yaml#/components/schemas/bilanzkreis'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+Z19
+        netzebene:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/netzebene.yaml#/components/schemas/netzebene'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++ZB5.CAV
+        regelzone:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/regelzone.yaml#/components/schemas/regelzone'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++Z18
+        umspannung:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/umspannung.yaml#/components/schemas/umspannung'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++ZB5.CAV
+        verantwortlicheMarktrolle:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/verantwortlicheMarktrolle.yaml#/components/schemas/verantwortlicheMarktrolle'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++6
+        zaehlpunktId:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zaehlpunktId.yaml#/components/schemas/zaehlpunktId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z15
+        zeitreihenart:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zeitreihenart.yaml#/components/schemas/zeitreihenart'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22
+            - SG4.IDE+24.SG8.SEQ+Z23
+        zeitreihenprodukt:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55062__stammdaten__SUMMENZEITREIHE__zeitreihenprodukt'
+        zeitreihentyp:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zeitreihentyp.yaml#/components/schemas/zeitreihentyp'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+15++Z21.CAV
+      required:
+        - bezeichnung
+        - bezugszeitraum
+        - regelzone
+        - verantwortlicheMarktrolle
+        - zaehlpunktId
+        - zeitreihenart
+        - zeitreihenprodukt
+        - zeitreihentyp
+    PI_55062__stammdaten__SUMMENZEITREIHE__zeitreihenprodukt:
+      type: object
+      properties:
+        identifikation:
+          $ref: '../../../bo4e/fields/com/Zeitreihenprodukt/identifikation.yaml#/components/schemas/identifikation'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z23.PIA+5
+      required:
+        - identifikation

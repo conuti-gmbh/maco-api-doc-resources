@@ -24,6 +24,9 @@ components:
         obisNumber:
           $ref: >-
             ../fields/bo/Complaint/obisNumber.yaml#/components/schemas/obisNumber
+        obisNumbers:
+          $ref: >-
+            ../fields/bo/Complaint/obisNumbers.yaml#/components/schemas/obisNumbers
         measurementValueRequestPeriod:
           $ref: >-
             ../fields/bo/Complaint/measurementValueRequestPeriod.yaml#/components/schemas/measurementValueRequestPeriod

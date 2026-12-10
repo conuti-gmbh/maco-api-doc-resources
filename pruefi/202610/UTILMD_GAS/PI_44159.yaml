@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: PI_44159
   version: '202610'
-  x-bo4e-schema-version: 1.7.8
-  x-bo4e-schema-sha: a4f202d62930c69acd327622abf92da121d3a12e
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     PI_44159:
@@ -169,6 +169,16 @@ components:
       properties:
         korrespondenzpartner:
           $ref: '#/components/schemas/PI_44159__stammdaten__MESSSTELLENBETRIEBSVERTRAG__korrespondenzpartner'
+        lokationsId:
+          $ref: '../../../bo4e/fields/bo/Vertrag/lokationsId.yaml#/components/schemas/lokationsId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG6.RFF+Z19
+        lokationsTyp:
+          $ref: '../../../bo4e/fields/bo/Vertrag/lokationsTyp.yaml#/components/schemas/lokationsTyp'
+          x-edifact-segment:
+            - SG4.IDE+24.SG6.RFF+Z19
+        vertragskonditionen:
+          $ref: '#/components/schemas/PI_44159__stammdaten__MESSSTELLENBETRIEBSVERTRAG__vertragskonditionen'
         vertragspartner2:
           type: array
           items:
@@ -233,6 +243,18 @@ components:
           $ref: '../../../bo4e/fields/com/Adresse/strasse.yaml#/components/schemas/strasse'
           x-edifact-segment:
             - SG4.IDE+24.SG12.NAD+Z08
+    PI_44159__stammdaten__MESSSTELLENBETRIEBSVERTRAG__vertragskonditionen:
+      type: object
+      properties:
+        geplanteTurnusablesung:
+          $ref: '#/components/schemas/PI_44159__stammdaten__MESSSTELLENBETRIEBSVERTRAG__vertragskonditionen__geplanteTurnusablesung'
+    PI_44159__stammdaten__MESSSTELLENBETRIEBSVERTRAG__vertragskonditionen__geplanteTurnusablesung:
+      type: object
+      properties:
+        ableseZeitraum:
+          $ref: '../../../bo4e/fields/com/Zeitraum/ableseZeitraum.yaml#/components/schemas/ableseZeitraum'
+          x-edifact-segment:
+            - SG4.IDE+24.SG6.RFF+Z19.DTM+752
     PI_44159__stammdaten__MESSSTELLENBETRIEBSVERTRAG__vertragspartner2:
       type: object
       properties:

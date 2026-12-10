@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: PI_37000
   version: '202610'
-  x-bo4e-schema-version: 1.7.8
-  x-bo4e-schema-sha: a4f202d62930c69acd327622abf92da121d3a12e
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     PI_37000:
@@ -335,10 +335,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PI_37000__stammdaten__KOMMUNIKATIONSDATEN__marktteilnehmer__bankverbindung'
-        bilanzkreis:
-          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/bilanzkreis.yaml#/components/schemas/bilanzkreis'
-          x-edifact-segment:
-            - SG4.NAD.SG12.CCI+Z19
+        bilanzkreise:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_37000__stammdaten__KOMMUNIKATIONSDATEN__marktteilnehmer__bilanzkreise'
         erreichbarkeit:
           type: array
           items:
@@ -385,10 +385,6 @@ components:
           $ref: '../../../bo4e/fields/bo/Marktteilnehmer/umsatzsteuerId.yaml#/components/schemas/umsatzsteuerId'
           x-edifact-segment:
             - 'SG4.NAD.SG6.RFF+[VA|FC]'
-        verwendungszweckBilanzkreis:
-          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/verwendungszweckBilanzkreis.yaml#/components/schemas/verwendungszweckBilanzkreis'
-          x-edifact-segment:
-            - SG4.NAD.SG12.CCI+Z19.CAV
         website:
           $ref: '../../../bo4e/fields/bo/Marktteilnehmer/website.yaml#/components/schemas/website'
           x-edifact-segment:
@@ -412,6 +408,17 @@ components:
           $ref: '../../../bo4e/fields/com/Bankverbindung/kreditinstitut.yaml#/components/schemas/kreditinstitut'
           x-edifact-segment:
             - SG4.NAD.FII+BK
+    PI_37000__stammdaten__KOMMUNIKATIONSDATEN__marktteilnehmer__bilanzkreise:
+      type: object
+      properties:
+        bezeichnung:
+          $ref: '../../../bo4e/fields/bo/Bilanzkreis/bezeichnung.yaml#/components/schemas/bezeichnung'
+          x-edifact-segment:
+            - SG4.NAD.SG12.CCI+Z19
+        verwendungszweckBilanzkreis:
+          $ref: '../../../bo4e/fields/bo/Bilanzkreis/verwendungszweckBilanzkreis.yaml#/components/schemas/verwendungszweckBilanzkreis'
+          x-edifact-segment:
+            - SG4.NAD.SG12.CCI+Z19.CAV
     PI_37000__stammdaten__KOMMUNIKATIONSDATEN__marktteilnehmer__erreichbarkeit:
       type: object
       properties:

@@ -1,0 +1,188 @@
+openapi: 3.1.0
+info:
+  title: PI_21037
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_21037:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_21037__stammdaten'
+        transaktionsdaten:
+          $ref: '#/components/schemas/PI_21037__transaktionsdaten'
+      required:
+        - stammdaten
+        - transaktionsdaten
+    PI_21037__stammdaten:
+      type: object
+      properties:
+        STATUSMITTEILUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21037__stammdaten__STATUSMITTEILUNG'
+      required:
+        - STATUSMITTEILUNG
+    PI_21037__stammdaten__STATUSMITTEILUNG:
+      type: object
+      properties:
+        positionsdaten:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21037__stammdaten__STATUSMITTEILUNG__positionsdaten'
+      required:
+        - positionsdaten
+    PI_21037__stammdaten__STATUSMITTEILUNG__positionsdaten:
+      type: object
+      properties:
+        allgemeineInformationenText:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/allgemeineInformationenText.yaml#/components/schemas/allgemeineInformationenText'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27.SG25.GID.FTX+ACB
+            - SG14.CNI.SG15.STS+Z28.SG25.GID.FTX+ACB
+            - SG14.CNI.SG15.STS+Z29.SG25.GID.FTX+ACB
+        ansprechpartner:
+          $ref: '#/components/schemas/PI_21037__stammdaten__STATUSMITTEILUNG__positionsdaten__ansprechpartner'
+        antwortstatus:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/antwortstatus.yaml#/components/schemas/antwortstatus'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27
+            - SG14.CNI.SG15.STS+Z28
+            - SG14.CNI.SG15.STS+Z29
+        antwortstatusCodeliste:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/antwortstatusCodeliste.yaml#/components/schemas/antwortstatusCodeliste'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27
+            - SG14.CNI.SG15.STS+Z28
+            - SG14.CNI.SG15.STS+Z29
+        auftragsstatus:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/auftragsstatus.yaml#/components/schemas/auftragsstatus'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27
+            - SG14.CNI.SG15.STS+Z28
+            - SG14.CNI.SG15.STS+Z29
+        dokumentenreferenznummer:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/dokumentenreferenznummer.yaml#/components/schemas/dokumentenreferenznummer'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27.RFF+ACE
+            - SG14.CNI.SG15.STS+Z28.RFF+ACE
+        positionsnummer:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/positionsnummer.yaml#/components/schemas/positionsnummer'
+          x-edifact-segment:
+            - SG14.CNI
+        sendungsposition:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/sendungsposition.yaml#/components/schemas/sendungsposition'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27.SG25.GID
+            - SG14.CNI.SG15.STS+Z28.SG25.GID
+            - SG14.CNI.SG15.STS+Z29.SG25.GID
+        statusObjekt:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/statusObjekt.yaml#/components/schemas/statusObjekt'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27
+            - SG14.CNI.SG15.STS+Z28
+            - SG14.CNI.SG15.STS+Z29
+        vorgangsreferenznummer:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/vorgangsreferenznummer.yaml#/components/schemas/vorgangsreferenznummer'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27.RFF+ACW
+            - SG14.CNI.SG15.STS+Z28.RFF+ACW
+            - SG14.CNI.SG15.STS+Z29.RFF+ACE
+      required:
+        - positionsnummer
+    PI_21037__stammdaten__STATUSMITTEILUNG__positionsdaten__ansprechpartner:
+      type: object
+      properties:
+        eMailAdresse:
+          $ref: '../../../bo4e/fields/bo/Ansprechpartner/eMailAdresse.yaml#/components/schemas/eMailAdresse'
+          x-edifact-segment:
+            - 'SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+            - 'SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+            - 'SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+        nachname:
+          $ref: '../../../bo4e/fields/bo/Ansprechpartner/nachname.yaml#/components/schemas/nachname'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC
+            - SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC
+            - SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC
+        rufnummern:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21037__stammdaten__STATUSMITTEILUNG__positionsdaten__ansprechpartner__rufnummern'
+    PI_21037__stammdaten__STATUSMITTEILUNG__positionsdaten__ansprechpartner__rufnummern:
+      type: object
+      properties:
+        nummerntyp:
+          $ref: '../../../bo4e/fields/com/Rufnummer/nummerntyp.yaml#/components/schemas/nummerntyp'
+          x-edifact-segment:
+            - 'SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+            - 'SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+            - 'SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+        rufnummer:
+          $ref: '../../../bo4e/fields/com/Rufnummer/rufnummer.yaml#/components/schemas/rufnummer'
+          x-edifact-segment:
+            - 'SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+            - 'SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+            - 'SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]'
+    PI_21037__transaktionsdaten:
+      type: object
+      properties:
+        absender:
+          $ref: '#/components/schemas/PI_21037__transaktionsdaten__absender'
+        dokumentennummer:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/dokumentennummer.yaml#/components/schemas/dokumentennummer'
+          x-edifact-segment:
+            - BGM+Z49
+        empfaenger:
+          $ref: '#/components/schemas/PI_21037__transaktionsdaten__empfaenger'
+        nachrichtendatum:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/nachrichtendatum.yaml#/components/schemas/nachrichtendatum'
+          x-edifact-segment:
+            - DTM+137
+        nachrichtenreferenznummer:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/nachrichtenreferenznummer.yaml#/components/schemas/nachrichtenreferenznummer'
+          x-edifact-segment:
+            - UNH
+        pruefidentifikator:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/pruefidentifikator.yaml#/components/schemas/pruefidentifikator'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z27.RFF+Z13
+            - SG14.CNI.SG15.STS+Z28.RFF+Z13
+            - SG14.CNI.SG15.STS+Z29.RFF+Z13
+      required:
+        - absender
+        - dokumentennummer
+        - empfaenger
+        - nachrichtendatum
+        - nachrichtenreferenznummer
+    PI_21037__transaktionsdaten__absender:
+      type: object
+      properties:
+        rollencodenummer:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer'
+          x-edifact-segment:
+            - SG1.NAD+MS
+        rollencodetyp:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodetyp.yaml#/components/schemas/rollencodetyp'
+          x-edifact-segment:
+            - SG1.NAD+MS
+      required:
+        - rollencodenummer
+        - rollencodetyp
+    PI_21037__transaktionsdaten__empfaenger:
+      type: object
+      properties:
+        rollencodenummer:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer'
+          x-edifact-segment:
+            - SG1.NAD+MR
+        rollencodetyp:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodetyp.yaml#/components/schemas/rollencodetyp'
+          x-edifact-segment:
+            - SG1.NAD+MR
+      required:
+        - rollencodenummer
+        - rollencodetyp

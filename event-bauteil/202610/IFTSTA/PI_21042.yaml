@@ -1,0 +1,58 @@
+openapi: 3.1.0
+info:
+  title: PI_21042
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_21042:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_21042__stammdaten'
+      required:
+        - stammdaten
+    PI_21042__stammdaten:
+      type: object
+      properties:
+        STATUSMITTEILUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21042__stammdaten__STATUSMITTEILUNG'
+      required:
+        - STATUSMITTEILUNG
+    PI_21042__stammdaten__STATUSMITTEILUNG:
+      type: object
+      properties:
+        positionsdaten:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21042__stammdaten__STATUSMITTEILUNG__positionsdaten'
+      required:
+        - positionsdaten
+    PI_21042__stammdaten__STATUSMITTEILUNG__positionsdaten:
+      type: object
+      properties:
+        anfrageReferenz:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/anfrageReferenz.yaml#/components/schemas/anfrageReferenz'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z21.RFF+AGI
+        auftragsstatus:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/auftragsstatus.yaml#/components/schemas/auftragsstatus'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z21
+        positionsnummer:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/positionsnummer.yaml#/components/schemas/positionsnummer'
+          x-edifact-segment:
+            - SG14.CNI
+        vertragsende:
+          $ref: '../../../bo4e/fields/com/StatusmitteilungPosition/vertragsende.yaml#/components/schemas/vertragsende'
+          x-edifact-segment:
+            - SG14.CNI.SG15.STS+Z21.DTM+93
+      required:
+        - anfrageReferenz
+        - auftragsstatus
+        - positionsnummer
+        - vertragsende

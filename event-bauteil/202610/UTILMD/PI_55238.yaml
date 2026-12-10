@@ -1,0 +1,79 @@
+openapi: 3.1.0
+info:
+  title: PI_55238
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55238:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_55238__stammdaten'
+      required:
+        - stammdaten
+    PI_55238__stammdaten:
+      type: object
+      properties:
+        BILANZIERUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55238__stammdaten__BILANZIERUNG'
+        MARKTLOKATION:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55238__stammdaten__MARKTLOKATION'
+        NETZNUTZUNGSVERTRAG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55238__stammdaten__NETZNUTZUNGSVERTRAG'
+      required:
+        - BILANZIERUNG
+        - MARKTLOKATION
+    PI_55238__stammdaten__BILANZIERUNG:
+      type: object
+      properties:
+        bilanzierungsbeginn:
+          $ref: '../../../bo4e/fields/bo/Bilanzierung/bilanzierungsbeginn.yaml#/components/schemas/bilanzierungsbeginn'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+158
+      required:
+        - bilanzierungsbeginn
+    PI_55238__stammdaten__MARKTLOKATION:
+      type: object
+      properties:
+        bilanzierungsgebiet:
+          $ref: '../../../bo4e/fields/bo/Marktlokation/bilanzierungsgebiet.yaml#/components/schemas/bilanzierungsgebiet'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+Z20
+        marktlokationsId:
+          $ref: '../../../bo4e/fields/bo/Marktlokation/marktlokationsId.yaml#/components/schemas/marktlokationsId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z16
+            - SG4.IDE+24.SG8.SEQ+Z01.RFF+Z18
+        marktlokationsTyp:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55238__stammdaten__MARKTLOKATION__marktlokationsTyp'
+      required:
+        - bilanzierungsgebiet
+        - marktlokationsId
+        - marktlokationsTyp
+    PI_55238__stammdaten__MARKTLOKATION__marktlokationsTyp:
+      type: object
+      properties:
+        typ:
+          $ref: '../../../bo4e/fields/com/MarktlokationsTypisierung/typ.yaml#/components/schemas/typ'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z16
+      required:
+        - typ
+    PI_55238__stammdaten__NETZNUTZUNGSVERTRAG:
+      type: object
+      properties:
+        vertragsbeginn:
+          $ref: '../../../bo4e/fields/bo/Vertrag/vertragsbeginn.yaml#/components/schemas/vertragsbeginn'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+92

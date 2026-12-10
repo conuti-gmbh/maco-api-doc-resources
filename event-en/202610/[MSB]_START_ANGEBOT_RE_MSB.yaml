@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: '[MSB] START_ANGEBOT_RE_MSB'
+  version: '202610'
+  x-bpmn-source-sha: bd573a1a
+  x-bo4e-schema-version: 1.8.9
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    '[MSB] START_ANGEBOT_RE_MSB':
+      type: object
+      required:
+      - masterData
+      - transactionData
+      - additionalData
+      properties:
+        masterData:
+          anyOf:
+          - $ref: ../../event-bauteil-en/202610/QUOTES/PI_15002.yaml#/components/schemas/PI_15002__masterData
+        transactionData:
+          type: object
+          required:
+          - sender
+          - executionDate
+          - receiver
+          - category
+          - sector
+          - startDate
+          properties:
+            sender:
+              type: object
+              properties:
+                marketRole:
+                  $ref: ../../bo4e-en/fields/bo/MarketParticipant/marketRole.yaml#/components/schemas/marketRole
+                roleCodeNumber:
+                  $ref: ../../bo4e-en/fields/bo/MarketParticipant/roleCodeNumber.yaml#/components/schemas/roleCodeNumber
+            executionDate:
+              $ref: ../../bo4e-en/fields/cdoc/TransactionData/executionDate.yaml#/components/schemas/executionDate
+            receiver:
+              type: object
+              properties:
+                marketRole:
+                  $ref: ../../bo4e-en/fields/bo/MarketParticipant/marketRole.yaml#/components/schemas/marketRole
+                roleCodeNumber:
+                  $ref: ../../bo4e-en/fields/bo/MarketParticipant/roleCodeNumber.yaml#/components/schemas/roleCodeNumber
+            category:
+              $ref: ../../bo4e-en/fields/cdoc/TransactionData/category.yaml#/components/schemas/category
+            sector:
+              $ref: ../../bo4e-en/fields/cdoc/TransactionData/sector.yaml#/components/schemas/sector
+            startDate:
+              $ref: ../../bo4e-en/fields/cdoc/TransactionData/startDate.yaml#/components/schemas/startDate
+            verificationIdentifier:
+              description: Wird dynamisch im Event-Prozess ermittelt. Ein vom Sender mitgegebener Wert wird ignoriert. Im Topic mögliche Prüfis — 15002.
+              examples:
+              - '15002'
+        additionalData:
+          type: object
+          required:
+          - processId
+          - eventname
+          properties:
+            processId:
+              type: string
+            eventname:
+              type: string
+              const: START_ANGEBOT_RE_MSB
+              default: START_ANGEBOT_RE_MSB

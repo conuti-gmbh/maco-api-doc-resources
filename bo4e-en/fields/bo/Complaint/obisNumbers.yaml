@@ -1,0 +1,6 @@
+components:
+  schemas:
+    obisNumbers:
+      type: array
+      items:
+        type: string

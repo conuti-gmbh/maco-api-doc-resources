@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: PI_55071
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55071:
+      type: object
+      properties:
+        masterData:
+          $ref: '#/components/schemas/PI_55071__masterData'
+      required:
+      - masterData
+    PI_55071__masterData:
+      type: object
+      properties:
+        BALANCING:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55071__masterData__BALANCING'
+        SUM_TIME_SERIES:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55071__masterData__SUM_TIME_SERIES'
+      required:
+      - BALANCING
+      - SUM_TIME_SERIES
+    PI_55071__masterData__BALANCING:
+      type: object
+      properties:
+        balancingStart:
+          $ref: ../../../bo4e-en/fields/bo/Balancing/balancingStart.yaml#/components/schemas/balancingStart
+          x-edifact-segment:
+          - SG4.IDE+24.DTM+158
+      required:
+      - balancingStart
+    PI_55071__masterData__SUM_TIME_SERIES:
+      type: object
+      properties:
+        balancingArea:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/balancingArea.yaml#/components/schemas/balancingArea
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+Z20
+        balancingGroup:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/balancingGroup.yaml#/components/schemas/balancingGroup
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+Z19
+        timeSeriesKind:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/timeSeriesKind.yaml#/components/schemas/timeSeriesKind
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22
+        timeSeriesType:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/timeSeriesType.yaml#/components/schemas/timeSeriesType
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+15++Z21.CAV
+      required:
+      - balancingGroup
+      - timeSeriesKind
+      - timeSeriesType

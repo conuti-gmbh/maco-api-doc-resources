@@ -1,0 +1,28 @@
+openapi: 3.1.0
+info:
+  title: PI_19130
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_19130:
+      type: object
+      properties:
+        masterData:
+          $ref: '#/components/schemas/PI_19130__masterData'
+    PI_19130__masterData:
+      type: object
+      properties:
+        ORDER:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_19130__masterData__ORDER'
+    PI_19130__masterData__ORDER:
+      type: object
+      properties:
+        resolutionTimestamp:
+          $ref: ../../../bo4e-en/fields/bo/Order/resolutionTimestamp.yaml#/components/schemas/resolutionTimestamp
+          x-edifact-segment:
+          - DTM+292

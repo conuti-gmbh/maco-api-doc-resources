@@ -4,6 +4,6 @@ components:
       title: ComputationMethod
       type: string
       enum:
-        - 24H_AVERAGE
+        - AVERAGE_24H
         - EQUIVALENT_DAILY_AVERAGE_TEMPERATURE_PROVIDED_BY_SUPPLIER
         - EQUIVALENT_DAILY_AVERAGE_TEMPERATURE

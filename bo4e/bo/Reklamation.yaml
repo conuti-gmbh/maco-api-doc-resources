@@ -24,6 +24,9 @@ components:
         obiskennzahl:
           $ref: >-
             ../fields/bo/Reklamation/obiskennzahl.yaml#/components/schemas/obiskennzahl
+        obiskennzahlen:
+          $ref: >-
+            ../fields/bo/Reklamation/obiskennzahlen.yaml#/components/schemas/obiskennzahlen
         zeitraumMesswertanfrage:
           $ref: >-
             ../fields/bo/Reklamation/zeitraumMesswertanfrage.yaml#/components/schemas/zeitraumMesswertanfrage

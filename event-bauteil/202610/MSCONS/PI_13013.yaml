@@ -1,0 +1,77 @@
+openapi: 3.1.0
+info:
+  title: PI_13013
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_13013:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_13013__stammdaten'
+      required:
+        - stammdaten
+    PI_13013__stammdaten:
+      type: object
+      properties:
+        ENERGIEMENGE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_13013__stammdaten__ENERGIEMENGE'
+      required:
+        - ENERGIEMENGE
+    PI_13013__stammdaten__ENERGIEMENGE:
+      type: object
+      properties:
+        bilanzierungsmonat:
+          $ref: '../../../bo4e/fields/bo/Energiemenge/bilanzierungsmonat.yaml#/components/schemas/bilanzierungsmonat'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172.DTM+492
+        energieverbrauch:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_13013__stammdaten__ENERGIEMENGE__energieverbrauch'
+        konfiguration:
+          $ref: '../../../bo4e/fields/bo/Energiemenge/konfiguration.yaml#/components/schemas/konfiguration'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172
+        lokationsId:
+          $ref: '../../../bo4e/fields/bo/Energiemenge/lokationsId.yaml#/components/schemas/lokationsId'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172
+      required:
+        - bilanzierungsmonat
+        - energieverbrauch
+        - lokationsId
+    PI_13013__stammdaten__ENERGIEMENGE__energieverbrauch:
+      type: object
+      properties:
+        leistungsperiode:
+          $ref: '../../../bo4e/fields/com/Verbrauch/leistungsperiode.yaml#/components/schemas/leistungsperiode'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172.SG9.LIN.SG10.QTY+79.DTM+306
+        messwertstatus:
+          $ref: '../../../bo4e/fields/com/Verbrauch/messwertstatus.yaml#/components/schemas/messwertstatus'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172.SG9.LIN.SG10.QTY+79
+        obiskennzahl:
+          $ref: '../../../bo4e/fields/com/Verbrauch/obiskennzahl.yaml#/components/schemas/obiskennzahl'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172.SG9.LIN.PIA+5
+        position:
+          $ref: '../../../bo4e/fields/com/Verbrauch/position.yaml#/components/schemas/position'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172.SG9.LIN
+        wert:
+          $ref: '../../../bo4e/fields/com/Verbrauch/wert.yaml#/components/schemas/wert'
+          x-edifact-segment:
+            - SG5.NAD+DP.SG6.LOC+172.SG9.LIN.SG10.QTY+79
+      required:
+        - leistungsperiode
+        - messwertstatus
+        - obiskennzahl
+        - position
+        - wert

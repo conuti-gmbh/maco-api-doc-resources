@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info:
+  title: PI_17008
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_17008:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_17008__stammdaten'
+      required:
+        - stammdaten
+    PI_17008__stammdaten:
+      type: object
+      properties:
+        ANFRAGE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17008__stammdaten__ANFRAGE'
+        AUFTRAG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17008__stammdaten__AUFTRAG'
+      required:
+        - ANFRAGE
+        - AUFTRAG
+    PI_17008__stammdaten__ANFRAGE:
+      type: object
+      properties:
+        abonnement:
+          $ref: '../../../bo4e/fields/bo/Anfrage/abonnement.yaml#/components/schemas/abonnement'
+          x-edifact-segment:
+            - IMD++Z02
+      required:
+        - abonnement
+    PI_17008__stammdaten__AUFTRAG:
+      type: object
+      properties:
+        ausfuehrungsdatum:
+          $ref: '../../../bo4e/fields/bo/Auftrag/ausfuehrungsdatum.yaml#/components/schemas/ausfuehrungsdatum'
+          x-edifact-segment:
+            - DTM+203
+      required:
+        - ausfuehrungsdatum

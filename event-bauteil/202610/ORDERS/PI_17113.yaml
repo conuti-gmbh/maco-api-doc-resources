@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: PI_17113
   version: '202610'
-  x-bo4e-schema-version: 1.7.8
-  x-bo4e-schema-sha: a4f202d62930c69acd327622abf92da121d3a12e
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     PI_17113:
@@ -79,6 +79,10 @@ components:
           $ref: '../../../bo4e/fields/bo/Reklamation/obiskennzahl.yaml#/components/schemas/obiskennzahl'
           x-edifact-segment:
             - SG29.LIN.PIA+5
+        obiskennzahlen:
+          $ref: '../../../bo4e/fields/bo/Reklamation/obiskennzahlen.yaml#/components/schemas/obiskennzahlen'
+          x-edifact-segment:
+            - SG29.LIN.PIA+5
         reklamationsgrund:
           $ref: '../../../bo4e/fields/bo/Reklamation/reklamationsgrund.yaml#/components/schemas/reklamationsgrund'
           x-edifact-segment:
@@ -88,7 +92,6 @@ components:
         zeitraumMesswertanfrage:
           $ref: '#/components/schemas/PI_17113__stammdaten__REKLAMATION__zeitraumMesswertanfrage'
       required:
-        - obiskennzahl
         - reklamationsgrund
     PI_17113__stammdaten__REKLAMATION__reklamationsgrundBemerkung:
       type: object

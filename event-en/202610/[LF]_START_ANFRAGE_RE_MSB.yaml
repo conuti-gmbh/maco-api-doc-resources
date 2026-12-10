@@ -1,13 +1,13 @@
 openapi: 3.1.0
 info:
-  title: '[LF] START_REKLAMATION_DEFINITIONEN'
+  title: '[LF] START_ANFRAGE_RE_MSB'
   version: '202610'
-  x-bpmn-source-sha: c879f7d2
-  x-bo4e-schema-version: 1.7.8
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bpmn-source-sha: 0cb272dc
+  x-bo4e-schema-version: 1.8.9
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
-    '[LF] START_REKLAMATION_DEFINITIONEN':
+    '[LF] START_ANFRAGE_RE_MSB':
       type: object
       required:
       - masterData
@@ -16,11 +16,12 @@ components:
       properties:
         masterData:
           anyOf:
-          - $ref: ../../event-bauteil-en/202610/ORDERS/PI_17122.yaml#/components/schemas/PI_17122__masterData
+          - $ref: ../../event-bauteil-en/202610/REQOTE/PI_35002.yaml#/components/schemas/PI_35002__masterData
         transactionData:
           type: object
           required:
           - sender
+          - executionDate
           - receiver
           - category
           - sector
@@ -30,6 +31,8 @@ components:
               properties:
                 roleCodeNumber:
                   $ref: ../../bo4e-en/fields/bo/MarketParticipant/roleCodeNumber.yaml#/components/schemas/roleCodeNumber
+            executionDate:
+              $ref: ../../bo4e-en/fields/cdoc/TransactionData/executionDate.yaml#/components/schemas/executionDate
             receiver:
               type: object
               properties:
@@ -40,9 +43,9 @@ components:
             sector:
               $ref: ../../bo4e-en/fields/cdoc/TransactionData/sector.yaml#/components/schemas/sector
             verificationIdentifier:
-              description: Wird dynamisch im Event-Prozess ermittelt. Ein vom Sender mitgegebener Wert wird ignoriert. Im Topic mögliche Prüfis — 17122.
+              description: Wird dynamisch im Event-Prozess ermittelt. Ein vom Sender mitgegebener Wert wird ignoriert. Im Topic mögliche Prüfis — 35002.
               examples:
-              - '17122'
+              - '35002'
         additionalData:
           type: object
           required:
@@ -53,5 +56,5 @@ components:
               type: string
             eventname:
               type: string
-              const: START_REKLAMATION_DEFINITIONEN
-              default: START_REKLAMATION_DEFINITIONEN
+              const: START_ANFRAGE_RE_MSB
+              default: START_REQUEST_RE_MSB

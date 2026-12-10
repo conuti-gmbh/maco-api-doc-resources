@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: PI_17209
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_17209:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_17209__stammdaten'
+      required:
+        - stammdaten
+    PI_17209__stammdaten:
+      type: object
+      properties:
+        ANFRAGE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17209__stammdaten__ANFRAGE'
+        AUFTRAG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17209__stammdaten__AUFTRAG'
+      required:
+        - ANFRAGE
+        - AUFTRAG
+    PI_17209__stammdaten__ANFRAGE:
+      type: object
+      properties:
+        lokationsId:
+          $ref: '../../../bo4e/fields/bo/Anfrage/lokationsId.yaml#/components/schemas/lokationsId'
+          x-edifact-segment:
+            - SG2.NAD+DP.LOC+172
+      required:
+        - lokationsId
+    PI_17209__stammdaten__AUFTRAG:
+      type: object
+      properties:
+        positionsdaten:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17209__stammdaten__AUFTRAG__positionsdaten'
+      required:
+        - positionsdaten
+    PI_17209__stammdaten__AUFTRAG__positionsdaten:
+      type: object
+      properties:
+        enddatum:
+          $ref: '../../../bo4e/fields/com/AuftragPosition/enddatum.yaml#/components/schemas/enddatum'
+          x-edifact-segment:
+            - SG29.LIN.DTM+164
+        startdatum:
+          $ref: '../../../bo4e/fields/com/AuftragPosition/startdatum.yaml#/components/schemas/startdatum'
+          x-edifact-segment:
+            - SG29.LIN.DTM+163
+      required:
+        - enddatum
+        - startdatum

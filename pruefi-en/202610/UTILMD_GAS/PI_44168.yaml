@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: PI_44168
   version: '202610'
-  x-bo4e-schema-version: 1.7.8
-  x-bo4e-schema-sha: a4f202d62930c69acd327622abf92da121d3a12e
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     PI_44168:
@@ -39,7 +39,6 @@ components:
       required:
       - METERING_LOCATION
       - METERING_POINT_OPERATION_CONTRACT
-      - GRID_ACCESS_CONTRACT
     PI_44168__masterData__METERING_LOCATION:
       type: object
       properties:
@@ -366,9 +365,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PI_44168__masterData__GRID_ACCESS_CONTRACT__contractPartner2'
-      required:
-      - correspondencePartner
-      - contractPartner2
     PI_44168__masterData__GRID_ACCESS_CONTRACT__correspondencePartner:
       type: object
       properties:
@@ -398,8 +394,6 @@ components:
           - SG4.IDE+24.SG12.NAD+Z26
         partnerAddress:
           $ref: '#/components/schemas/PI_44168__masterData__GRID_ACCESS_CONTRACT__correspondencePartner__partnerAddress'
-      required:
-      - name1
     PI_44168__masterData__GRID_ACCESS_CONTRACT__correspondencePartner__partnerAddress:
       type: object
       properties:
@@ -458,8 +452,6 @@ components:
           $ref: ../../../bo4e-en/fields/bo/BusinessPartner/name4.yaml#/components/schemas/name4
           x-edifact-segment:
           - SG4.IDE+24.SG12.NAD+Z25
-      required:
-      - name1
     PI_44168__masterData__METER:
       type: object
       properties:

@@ -16,6 +16,9 @@ components:
         serialNumber:
           $ref: >-
             ../fields/com/DeviceProperties/serialNumber.yaml#/components/schemas/serialNumber
+        serialNumbers:
+          $ref: >-
+            ../fields/com/DeviceProperties/serialNumbers.yaml#/components/schemas/serialNumbers
         manufacturingDate:
           $ref: >-
             ../fields/com/DeviceProperties/manufacturingDate.yaml#/components/schemas/manufacturingDate

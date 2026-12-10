@@ -1,0 +1,216 @@
+openapi: 3.1.0
+info:
+  title: PI_55239
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55239:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_55239__stammdaten'
+        transaktionsdaten:
+          $ref: '#/components/schemas/PI_55239__transaktionsdaten'
+      required:
+        - transaktionsdaten
+    PI_55239__stammdaten:
+      type: object
+      properties:
+        BILANZIERUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__BILANZIERUNG'
+        MARKTLOKATION:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__MARKTLOKATION'
+        NETZNUTZUNGSVERTRAG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__NETZNUTZUNGSVERTRAG'
+        SUMMENZEITREIHE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__SUMMENZEITREIHE'
+    PI_55239__stammdaten__BILANZIERUNG:
+      type: object
+      properties:
+        bilanzierungsbeginn:
+          $ref: '../../../bo4e/fields/bo/Bilanzierung/bilanzierungsbeginn.yaml#/components/schemas/bilanzierungsbeginn'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+158
+    PI_55239__stammdaten__MARKTLOKATION:
+      type: object
+      properties:
+        marktlokationsId:
+          $ref: '../../../bo4e/fields/bo/Marktlokation/marktlokationsId.yaml#/components/schemas/marktlokationsId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z16
+            - SG4.IDE+24.SG8.SEQ+Z01.RFF+Z18
+            - SG4.IDE+24.SG8.SEQ+Z02.RFF+Z18
+        marktlokationsTyp:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__MARKTLOKATION__marktlokationsTyp'
+        marktrollen:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__MARKTLOKATION__marktrollen'
+        zaehlwerke:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__stammdaten__MARKTLOKATION__zaehlwerke'
+    PI_55239__stammdaten__MARKTLOKATION__marktlokationsTyp:
+      type: object
+      properties:
+        typ:
+          $ref: '../../../bo4e/fields/com/MarktlokationsTypisierung/typ.yaml#/components/schemas/typ'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z16
+    PI_55239__stammdaten__MARKTLOKATION__marktrollen:
+      type: object
+      properties:
+        marktrolle:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/marktrolle.yaml#/components/schemas/marktrolle'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+++ZB3.CAV+Z91
+        messstellenbetreiberEigenschaft:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/messstellenbetreiberEigenschaft.yaml#/components/schemas/messstellenbetreiberEigenschaft'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+++ZB3.CAV+Z91
+        rollencodenummer:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+++ZB3.CAV+Z91
+    PI_55239__stammdaten__MARKTLOKATION__zaehlwerke:
+      type: object
+      properties:
+        obisKennzahl:
+          $ref: '../../../bo4e/fields/com/Zaehlwerk/obisKennzahl.yaml#/components/schemas/obisKennzahl'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+        verwendungszweckLF:
+          $ref: '../../../bo4e/fields/com/Zaehlwerk/verwendungszweckLF.yaml#/components/schemas/verwendungszweckLF'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+        verwendungszweckNB:
+          $ref: '../../../bo4e/fields/com/Zaehlwerk/verwendungszweckNB.yaml#/components/schemas/verwendungszweckNB'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+        verwendungszweckUENB:
+          $ref: '../../../bo4e/fields/com/Zaehlwerk/verwendungszweckUENB.yaml#/components/schemas/verwendungszweckUENB'
+          x-edifact-segment:
+            - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+    PI_55239__stammdaten__NETZNUTZUNGSVERTRAG:
+      type: object
+      properties:
+        vertragsbeginn:
+          $ref: '../../../bo4e/fields/bo/Vertrag/vertragsbeginn.yaml#/components/schemas/vertragsbeginn'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+92
+    PI_55239__stammdaten__SUMMENZEITREIHE:
+      type: object
+      properties:
+        zaehlpunktId:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zaehlpunktId.yaml#/components/schemas/zaehlpunktId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z15
+    PI_55239__transaktionsdaten:
+      type: object
+      properties:
+        absender:
+          $ref: '#/components/schemas/PI_55239__transaktionsdaten__absender'
+        anfragereferenznummer:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/anfragereferenznummer.yaml#/components/schemas/anfragereferenznummer'
+          x-edifact-segment:
+            - SG4.IDE+24.SG6.RFF+TN
+        antwortstatus:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/antwortstatus.yaml#/components/schemas/antwortstatus'
+          x-edifact-segment:
+            - SG4.IDE+24.STS+E01
+        antwortstatusCodeliste:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/antwortstatusCodeliste.yaml#/components/schemas/antwortstatusCodeliste'
+          x-edifact-segment:
+            - SG4.IDE+24.STS+E01
+        dokumentennummer:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/dokumentennummer.yaml#/components/schemas/dokumentennummer'
+          x-edifact-segment:
+            - BGM+Z71
+        empfaenger:
+          $ref: '#/components/schemas/PI_55239__transaktionsdaten__empfaenger'
+        freitext:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/freitext.yaml#/components/schemas/freitext'
+          x-edifact-segment:
+            - SG4.IDE+24.FTX+ACB
+        kategorie:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/kategorie.yaml#/components/schemas/kategorie'
+          x-edifact-segment:
+            - BGM+Z71
+        nachrichtendatum:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/nachrichtendatum.yaml#/components/schemas/nachrichtendatum'
+          x-edifact-segment:
+            - DTM+137
+        nachrichtenreferenznummer:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/nachrichtenreferenznummer.yaml#/components/schemas/nachrichtenreferenznummer'
+          x-edifact-segment:
+            - UNH
+        pruefidentifikator:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/pruefidentifikator.yaml#/components/schemas/pruefidentifikator'
+          x-edifact-segment:
+            - SG4.IDE+24.SG6.RFF+Z13
+        transaktionsgrund:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/transaktionsgrund.yaml#/components/schemas/transaktionsgrund'
+          x-edifact-segment:
+            - SG4.IDE+24.STS+7
+        vertragsbeginn:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/vertragsbeginn.yaml#/components/schemas/vertragsbeginn'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+92
+        vorgangsnummer:
+          $ref: '../../../bo4e/fields/cdoc/Transaktionsdaten/vorgangsnummer.yaml#/components/schemas/vorgangsnummer'
+          x-edifact-segment:
+            - SG4.IDE+24
+      required:
+        - absender
+        - anfragereferenznummer
+        - antwortstatus
+        - antwortstatusCodeliste
+        - dokumentennummer
+        - empfaenger
+        - kategorie
+        - nachrichtendatum
+        - nachrichtenreferenznummer
+        - pruefidentifikator
+        - transaktionsgrund
+        - vorgangsnummer
+    PI_55239__transaktionsdaten__absender:
+      type: object
+      properties:
+        rollencodenummer:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer'
+          x-edifact-segment:
+            - SG2.NAD+MS
+        rollencodetyp:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodetyp.yaml#/components/schemas/rollencodetyp'
+          x-edifact-segment:
+            - SG2.NAD+MS
+      required:
+        - rollencodenummer
+        - rollencodetyp
+    PI_55239__transaktionsdaten__empfaenger:
+      type: object
+      properties:
+        rollencodenummer:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer'
+          x-edifact-segment:
+            - SG2.NAD+MR
+        rollencodetyp:
+          $ref: '../../../bo4e/fields/bo/Marktteilnehmer/rollencodetyp.yaml#/components/schemas/rollencodetyp'
+          x-edifact-segment:
+            - SG2.NAD+MR
+      required:
+        - rollencodenummer
+        - rollencodetyp

@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: PI_37000
   version: '202610'
-  x-bo4e-schema-version: 1.7.8
-  x-bo4e-schema-sha: a4f202d62930c69acd327622abf92da121d3a12e
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     PI_37000:
@@ -331,10 +331,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PI_37000__masterData__COMMUNICATION_DATA__marketParticipant__bankAccount'
-        balancingGroup:
-          $ref: ../../../bo4e-en/fields/bo/MarketParticipant/balancingGroup.yaml#/components/schemas/balancingGroup
-          x-edifact-segment:
-          - SG4.NAD.SG12.CCI+Z19
+        balancingGroups:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_37000__masterData__COMMUNICATION_DATA__marketParticipant__balancingGroups'
         reachability:
           type: array
           items:
@@ -381,10 +381,6 @@ components:
           $ref: ../../../bo4e-en/fields/bo/MarketParticipant/vatId.yaml#/components/schemas/vatId
           x-edifact-segment:
           - SG4.NAD.SG6.RFF+[VA|FC]
-        balancingGroupPurpose:
-          $ref: ../../../bo4e-en/fields/bo/MarketParticipant/balancingGroupPurpose.yaml#/components/schemas/balancingGroupPurpose
-          x-edifact-segment:
-          - SG4.NAD.SG12.CCI+Z19.CAV
         website:
           $ref: ../../../bo4e-en/fields/bo/MarketParticipant/website.yaml#/components/schemas/website
           x-edifact-segment:
@@ -408,6 +404,17 @@ components:
           $ref: ../../../bo4e-en/fields/com/BankAccount/creditInstitution.yaml#/components/schemas/creditInstitution
           x-edifact-segment:
           - SG4.NAD.FII+BK
+    PI_37000__masterData__COMMUNICATION_DATA__marketParticipant__balancingGroups:
+      type: object
+      properties:
+        designation:
+          $ref: ../../../bo4e-en/fields/bo/BalancingGroup/designation.yaml#/components/schemas/designation
+          x-edifact-segment:
+          - SG4.NAD.SG12.CCI+Z19
+        balancingGroupPurpose:
+          $ref: ../../../bo4e-en/fields/bo/BalancingGroup/balancingGroupPurpose.yaml#/components/schemas/balancingGroupPurpose
+          x-edifact-segment:
+          - SG4.NAD.SG12.CCI+Z19.CAV
     PI_37000__masterData__COMMUNICATION_DATA__marketParticipant__reachability:
       type: object
       properties:

@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: '[MSB] START_ENDE_MSB'
   version: '202610'
-  x-bpmn-source-sha: 9f68695f
-  x-bo4e-schema-version: 1.7.8
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bpmn-source-sha: bd573a1a
+  x-bo4e-schema-version: 1.8.9
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     '[MSB] START_ENDE_MSB':
@@ -16,10 +16,40 @@ components:
       properties:
         stammdaten:
           anyOf:
+            - $ref: ../../event-bauteil/202610/UTILMD_GAS/PI_44051.yaml#/components/schemas/PI_44051__stammdaten
             - $ref: ../../event-bauteil/202610/UTILMD/PI_55051.yaml#/components/schemas/PI_55051__stammdaten
         transaktionsdaten:
           type: object
+          required:
+            - absender
+            - empfaenger
+            - kategorie
+            - sparte
+            - transaktionsgrund
+            - vertragsende
           properties:
+            absender:
+              type: object
+              properties:
+                marktrolle:
+                  $ref: ../../bo4e/fields/bo/Marktteilnehmer/marktrolle.yaml#/components/schemas/marktrolle
+                rollencodenummer:
+                  $ref: ../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer
+            empfaenger:
+              type: object
+              properties:
+                marktrolle:
+                  $ref: ../../bo4e/fields/bo/Marktteilnehmer/marktrolle.yaml#/components/schemas/marktrolle
+                rollencodenummer:
+                  $ref: ../../bo4e/fields/bo/Marktteilnehmer/rollencodenummer.yaml#/components/schemas/rollencodenummer
+            kategorie:
+              $ref: ../../bo4e/fields/cdoc/Transaktionsdaten/kategorie.yaml#/components/schemas/kategorie
+            sparte:
+              $ref: ../../bo4e/fields/cdoc/Transaktionsdaten/sparte.yaml#/components/schemas/sparte
+            transaktionsgrund:
+              $ref: ../../bo4e/fields/cdoc/Transaktionsdaten/transaktionsgrund.yaml#/components/schemas/transaktionsgrund
+            vertragsende:
+              $ref: ../../bo4e/fields/cdoc/Transaktionsdaten/vertragsende.yaml#/components/schemas/vertragsende
             pruefidentifikator:
               description: 'Wird dynamisch im Event-Prozess ermittelt (Entscheidungsgrundlage: sparte). Ein vom Sender mitgegebener Wert wird ignoriert. Im Topic mögliche Prüfis — 44051, 55051.'
               examples:
@@ -37,16 +67,3 @@ components:
               type: string
               const: START_ENDE_MSB
               default: START_ENDE_MSB
-      x-pending-pruefis:
-        - '44051'
-      x-pending-dmn:
-        reason: Kein Eintrag in S_EVENT_VARIABLEN.dmn — der Prozess setzt für dieses Event keine Variablen. Der Pflichtsatz von transaktionsdaten ist damit nicht bestimmbar und bleibt offen, bis die DMN-Zeile existiert.
-      x-unresolved-routing:
-        - variable: sparte
-          discriminates: true
-          selects-pruefis:
-            - '44051'
-            - '55051'
-          conditions:
-            - ${sparte=="GAS"}
-            - ${sparte=="STROM"}

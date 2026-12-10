@@ -1,0 +1,7 @@
+components:
+  schemas:
+    obiskennzahlen:
+      type: array
+      items:
+        type: string
+      description: OBIS-Kennzahlen

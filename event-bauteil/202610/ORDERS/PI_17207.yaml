@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: PI_17207
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_17207:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_17207__stammdaten'
+      required:
+        - stammdaten
+    PI_17207__stammdaten:
+      type: object
+      properties:
+        ANFRAGE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17207__stammdaten__ANFRAGE'
+        AUFTRAG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17207__stammdaten__AUFTRAG'
+        BILANZIERUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17207__stammdaten__BILANZIERUNG'
+      required:
+        - ANFRAGE
+        - AUFTRAG
+        - BILANZIERUNG
+    PI_17207__stammdaten__ANFRAGE:
+      type: object
+      properties:
+        abonnement:
+          $ref: '../../../bo4e/fields/bo/Anfrage/abonnement.yaml#/components/schemas/abonnement'
+          x-edifact-segment:
+            - 'IMD++[Z01|Z02]'
+      required:
+        - abonnement
+    PI_17207__stammdaten__AUFTRAG:
+      type: object
+      properties:
+        ausfuehrungsdatum:
+          $ref: '../../../bo4e/fields/bo/Auftrag/ausfuehrungsdatum.yaml#/components/schemas/ausfuehrungsdatum'
+          x-edifact-segment:
+            - DTM+203
+        positionsdaten:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_17207__stammdaten__AUFTRAG__positionsdaten'
+      required:
+        - ausfuehrungsdatum
+        - positionsdaten
+    PI_17207__stammdaten__AUFTRAG__positionsdaten:
+      type: object
+      properties:
+        positionsnummer:
+          $ref: '../../../bo4e/fields/com/AuftragPosition/positionsnummer.yaml#/components/schemas/positionsnummer'
+          x-edifact-segment:
+            - SG29.LIN
+      required:
+        - positionsnummer
+    PI_17207__stammdaten__BILANZIERUNG:
+      type: object
+      properties:
+        bilanzkreis:
+          $ref: '../../../bo4e/fields/bo/Bilanzierung/bilanzkreis.yaml#/components/schemas/bilanzkreis'
+          x-edifact-segment:
+            - SG29.LIN.SG38.LOC+237
+      required:
+        - bilanzkreis

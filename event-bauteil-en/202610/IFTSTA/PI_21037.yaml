@@ -1,0 +1,126 @@
+openapi: 3.1.0
+info:
+  title: PI_21037
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_21037:
+      type: object
+      properties:
+        masterData:
+          $ref: '#/components/schemas/PI_21037__masterData'
+      required:
+      - masterData
+    PI_21037__masterData:
+      type: object
+      properties:
+        STATUS_NOTIFICATION:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21037__masterData__STATUS_NOTIFICATION'
+      required:
+      - STATUS_NOTIFICATION
+    PI_21037__masterData__STATUS_NOTIFICATION:
+      type: object
+      properties:
+        positionData:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21037__masterData__STATUS_NOTIFICATION__positionData'
+      required:
+      - positionData
+    PI_21037__masterData__STATUS_NOTIFICATION__positionData:
+      type: object
+      properties:
+        generalInformationText:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/generalInformationText.yaml#/components/schemas/generalInformationText
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.SG25.GID.FTX+ACB
+          - SG14.CNI.SG15.STS+Z28.SG25.GID.FTX+ACB
+          - SG14.CNI.SG15.STS+Z29.SG25.GID.FTX+ACB
+        contactPerson:
+          $ref: '#/components/schemas/PI_21037__masterData__STATUS_NOTIFICATION__positionData__contactPerson'
+        responseStatus:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/responseStatus.yaml#/components/schemas/responseStatus
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27
+          - SG14.CNI.SG15.STS+Z28
+          - SG14.CNI.SG15.STS+Z29
+        responseStatusCodeList:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/responseStatusCodeList.yaml#/components/schemas/responseStatusCodeList
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27
+          - SG14.CNI.SG15.STS+Z28
+          - SG14.CNI.SG15.STS+Z29
+        orderStatus:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/orderStatus.yaml#/components/schemas/orderStatus
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27
+          - SG14.CNI.SG15.STS+Z28
+          - SG14.CNI.SG15.STS+Z29
+        documentReferenceNumber:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/documentReferenceNumber.yaml#/components/schemas/documentReferenceNumber
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.RFF+ACE
+          - SG14.CNI.SG15.STS+Z28.RFF+ACE
+        positionNumber:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/positionNumber.yaml#/components/schemas/positionNumber
+          x-edifact-segment:
+          - SG14.CNI
+        shipmentPosition:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/shipmentPosition.yaml#/components/schemas/shipmentPosition
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.SG25.GID
+          - SG14.CNI.SG15.STS+Z28.SG25.GID
+          - SG14.CNI.SG15.STS+Z29.SG25.GID
+        statusObject:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/statusObject.yaml#/components/schemas/statusObject
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27
+          - SG14.CNI.SG15.STS+Z28
+          - SG14.CNI.SG15.STS+Z29
+        processReferenceNumber:
+          $ref: ../../../bo4e-en/fields/com/StatusNotificationPosition/processReferenceNumber.yaml#/components/schemas/processReferenceNumber
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.RFF+ACW
+          - SG14.CNI.SG15.STS+Z28.RFF+ACW
+          - SG14.CNI.SG15.STS+Z29.RFF+ACE
+      required:
+      - positionNumber
+    PI_21037__masterData__STATUS_NOTIFICATION__positionData__contactPerson:
+      type: object
+      properties:
+        eMailAddress:
+          $ref: ../../../bo4e-en/fields/bo/ContactPerson/eMailAddress.yaml#/components/schemas/eMailAddress
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+          - SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+          - SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+        lastName:
+          $ref: ../../../bo4e-en/fields/bo/ContactPerson/lastName.yaml#/components/schemas/lastName
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC
+          - SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC
+          - SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC
+        phoneNumbers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_21037__masterData__STATUS_NOTIFICATION__positionData__contactPerson__phoneNumbers'
+    PI_21037__masterData__STATUS_NOTIFICATION__positionData__contactPerson__phoneNumbers:
+      type: object
+      properties:
+        numberType:
+          $ref: ../../../bo4e-en/fields/com/PhoneNumber/numberType.yaml#/components/schemas/numberType
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+          - SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+          - SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+        phoneNumber:
+          $ref: ../../../bo4e-en/fields/com/PhoneNumber/phoneNumber.yaml#/components/schemas/phoneNumber
+          x-edifact-segment:
+          - SG14.CNI.SG15.STS+Z27.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+          - SG14.CNI.SG15.STS+Z28.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]
+          - SG14.CNI.SG15.STS+Z29.SG17.NAD+PK.SG18.CTA+IC.COM+[EM|FX|TE|AJ|AL]

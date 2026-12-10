@@ -1,0 +1,72 @@
+openapi: 3.1.0
+info:
+  title: PI_55243
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55243:
+      type: object
+      properties:
+        stammdaten:
+          $ref: '#/components/schemas/PI_55243__stammdaten'
+    PI_55243__stammdaten:
+      type: object
+      properties:
+        BILANZIERUNG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55243__stammdaten__BILANZIERUNG'
+        MARKTLOKATION:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55243__stammdaten__MARKTLOKATION'
+        NETZNUTZUNGSVERTRAG:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55243__stammdaten__NETZNUTZUNGSVERTRAG'
+        SUMMENZEITREIHE:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55243__stammdaten__SUMMENZEITREIHE'
+    PI_55243__stammdaten__BILANZIERUNG:
+      type: object
+      properties:
+        bilanzierungsende:
+          $ref: '../../../bo4e/fields/bo/Bilanzierung/bilanzierungsende.yaml#/components/schemas/bilanzierungsende'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+159
+    PI_55243__stammdaten__MARKTLOKATION:
+      type: object
+      properties:
+        marktlokationsId:
+          $ref: '../../../bo4e/fields/bo/Marktlokation/marktlokationsId.yaml#/components/schemas/marktlokationsId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z16
+        marktlokationsTyp:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55243__stammdaten__MARKTLOKATION__marktlokationsTyp'
+    PI_55243__stammdaten__MARKTLOKATION__marktlokationsTyp:
+      type: object
+      properties:
+        typ:
+          $ref: '../../../bo4e/fields/com/MarktlokationsTypisierung/typ.yaml#/components/schemas/typ'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z16
+    PI_55243__stammdaten__NETZNUTZUNGSVERTRAG:
+      type: object
+      properties:
+        vertragsende:
+          $ref: '../../../bo4e/fields/bo/Vertrag/vertragsende.yaml#/components/schemas/vertragsende'
+          x-edifact-segment:
+            - SG4.IDE+24.DTM+93
+    PI_55243__stammdaten__SUMMENZEITREIHE:
+      type: object
+      properties:
+        zaehlpunktId:
+          $ref: '../../../bo4e/fields/bo/Summenzeitreihe/zaehlpunktId.yaml#/components/schemas/zaehlpunktId'
+          x-edifact-segment:
+            - SG4.IDE+24.SG5.LOC+Z15

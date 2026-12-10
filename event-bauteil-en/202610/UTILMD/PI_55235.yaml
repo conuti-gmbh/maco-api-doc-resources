@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: PI_55235
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55235:
+      type: object
+      properties:
+        masterData:
+          $ref: '#/components/schemas/PI_55235__masterData'
+      required:
+      - masterData
+    PI_55235__masterData:
+      type: object
+      properties:
+        GRID_ACCESS_CONTRACT:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55235__masterData__GRID_ACCESS_CONTRACT'
+        SUM_TIME_SERIES:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55235__masterData__SUM_TIME_SERIES'
+      required:
+      - SUM_TIME_SERIES
+    PI_55235__masterData__GRID_ACCESS_CONTRACT:
+      type: object
+      properties:
+        contractStart:
+          $ref: ../../../bo4e-en/fields/bo/Contract/contractStart.yaml#/components/schemas/contractStart
+          x-edifact-segment:
+          - SG4.IDE+24.DTM+92
+    PI_55235__masterData__SUM_TIME_SERIES:
+      type: object
+      properties:
+        designation:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/designation.yaml#/components/schemas/designation
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++ZB4.CAV
+        meteringPointId:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/meteringPointId.yaml#/components/schemas/meteringPointId
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z15
+          - SG4.IDE+24.SG8.SEQ+Z22.RFF+AVE
+        timeSeriesKind:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/timeSeriesKind.yaml#/components/schemas/timeSeriesKind
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22
+          - SG4.IDE+24.SG8.SEQ+Z23
+        timeSeriesProduct:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55235__masterData__SUM_TIME_SERIES__timeSeriesProduct'
+        assignmentRule:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/assignmentRule.yaml#/components/schemas/assignmentRule
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z22.SG10.CCI+++Z48
+      required:
+      - designation
+      - meteringPointId
+      - timeSeriesKind
+      - timeSeriesProduct
+    PI_55235__masterData__SUM_TIME_SERIES__timeSeriesProduct:
+      type: object
+      properties:
+        identification:
+          $ref: ../../../bo4e-en/fields/com/TimeSeriesProduct/identification.yaml#/components/schemas/identification
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z23.PIA+5
+        correctionFactor:
+          $ref: ../../../bo4e-en/fields/com/TimeSeriesProduct/correctionFactor.yaml#/components/schemas/correctionFactor
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z23.SG9.QTY+Z17
+      required:
+      - identification
+      - correctionFactor

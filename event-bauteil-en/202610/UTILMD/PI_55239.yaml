@@ -1,0 +1,116 @@
+openapi: 3.1.0
+info:
+  title: PI_55239
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55239:
+      type: object
+      properties:
+        masterData:
+          $ref: '#/components/schemas/PI_55239__masterData'
+    PI_55239__masterData:
+      type: object
+      properties:
+        BALANCING:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__BALANCING'
+        MARKET_LOCATION:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__MARKET_LOCATION'
+        GRID_ACCESS_CONTRACT:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__GRID_ACCESS_CONTRACT'
+        SUM_TIME_SERIES:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__SUM_TIME_SERIES'
+    PI_55239__masterData__BALANCING:
+      type: object
+      properties:
+        balancingStart:
+          $ref: ../../../bo4e-en/fields/bo/Balancing/balancingStart.yaml#/components/schemas/balancingStart
+          x-edifact-segment:
+          - SG4.IDE+24.DTM+158
+    PI_55239__masterData__MARKET_LOCATION:
+      type: object
+      properties:
+        marketLocationId:
+          $ref: ../../../bo4e-en/fields/bo/MarketLocation/marketLocationId.yaml#/components/schemas/marketLocationId
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z16
+          - SG4.IDE+24.SG8.SEQ+Z01.RFF+Z18
+          - SG4.IDE+24.SG8.SEQ+Z02.RFF+Z18
+        marketLocationType:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__MARKET_LOCATION__marketLocationType'
+        marketRoles:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__MARKET_LOCATION__marketRoles'
+        meterRegisters:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55239__masterData__MARKET_LOCATION__meterRegisters'
+    PI_55239__masterData__MARKET_LOCATION__marketLocationType:
+      type: object
+      properties:
+        typeValue:
+          $ref: ../../../bo4e-en/fields/com/MarketLocationTyping/typeValue.yaml#/components/schemas/typeValue
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z16
+    PI_55239__masterData__MARKET_LOCATION__marketRoles:
+      type: object
+      properties:
+        marketRole:
+          $ref: ../../../bo4e-en/fields/bo/MarketParticipant/marketRole.yaml#/components/schemas/marketRole
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+++ZB3.CAV+Z91
+        meteringPointOperatorAttribute:
+          $ref: ../../../bo4e-en/fields/bo/MarketParticipant/meteringPointOperatorAttribute.yaml#/components/schemas/meteringPointOperatorAttribute
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+++ZB3.CAV+Z91
+        roleCodeNumber:
+          $ref: ../../../bo4e-en/fields/bo/MarketParticipant/roleCodeNumber.yaml#/components/schemas/roleCodeNumber
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z01.SG10.CCI+++ZB3.CAV+Z91
+    PI_55239__masterData__MARKET_LOCATION__meterRegisters:
+      type: object
+      properties:
+        obisCode:
+          $ref: ../../../bo4e-en/fields/com/MeterRegister/obisCode.yaml#/components/schemas/obisCode
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+        usagePurposeLF:
+          $ref: ../../../bo4e-en/fields/com/MeterRegister/usagePurposeLF.yaml#/components/schemas/usagePurposeLF
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+        usagePurposeNB:
+          $ref: ../../../bo4e-en/fields/com/MeterRegister/usagePurposeNB.yaml#/components/schemas/usagePurposeNB
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+        usagePurposeUENB:
+          $ref: ../../../bo4e-en/fields/com/MeterRegister/usagePurposeUENB.yaml#/components/schemas/usagePurposeUENB
+          x-edifact-segment:
+          - SG4.IDE+24.SG8.SEQ+Z02.PIA+5
+    PI_55239__masterData__GRID_ACCESS_CONTRACT:
+      type: object
+      properties:
+        contractStart:
+          $ref: ../../../bo4e-en/fields/bo/Contract/contractStart.yaml#/components/schemas/contractStart
+          x-edifact-segment:
+          - SG4.IDE+24.DTM+92
+    PI_55239__masterData__SUM_TIME_SERIES:
+      type: object
+      properties:
+        meteringPointId:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/meteringPointId.yaml#/components/schemas/meteringPointId
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z15

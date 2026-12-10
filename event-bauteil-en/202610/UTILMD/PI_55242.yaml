@@ -1,0 +1,87 @@
+openapi: 3.1.0
+info:
+  title: PI_55242
+  version: '202610'
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+components:
+  schemas:
+    PI_55242:
+      type: object
+      properties:
+        masterData:
+          $ref: '#/components/schemas/PI_55242__masterData'
+      required:
+      - masterData
+    PI_55242__masterData:
+      type: object
+      properties:
+        BALANCING:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55242__masterData__BALANCING'
+        MARKET_LOCATION:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55242__masterData__MARKET_LOCATION'
+        GRID_ACCESS_CONTRACT:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55242__masterData__GRID_ACCESS_CONTRACT'
+        SUM_TIME_SERIES:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55242__masterData__SUM_TIME_SERIES'
+      required:
+      - BALANCING
+      - MARKET_LOCATION
+      - SUM_TIME_SERIES
+    PI_55242__masterData__BALANCING:
+      type: object
+      properties:
+        balancingEnd:
+          $ref: ../../../bo4e-en/fields/bo/Balancing/balancingEnd.yaml#/components/schemas/balancingEnd
+          x-edifact-segment:
+          - SG4.IDE+24.DTM+159
+      required:
+      - balancingEnd
+    PI_55242__masterData__MARKET_LOCATION:
+      type: object
+      properties:
+        marketLocationId:
+          $ref: ../../../bo4e-en/fields/bo/MarketLocation/marketLocationId.yaml#/components/schemas/marketLocationId
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z16
+        marketLocationType:
+          type: array
+          items:
+            $ref: '#/components/schemas/PI_55242__masterData__MARKET_LOCATION__marketLocationType'
+      required:
+      - marketLocationId
+      - marketLocationType
+    PI_55242__masterData__MARKET_LOCATION__marketLocationType:
+      type: object
+      properties:
+        typeValue:
+          $ref: ../../../bo4e-en/fields/com/MarketLocationTyping/typeValue.yaml#/components/schemas/typeValue
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z16
+      required:
+      - typeValue
+    PI_55242__masterData__GRID_ACCESS_CONTRACT:
+      type: object
+      properties:
+        contractEnd:
+          $ref: ../../../bo4e-en/fields/bo/Contract/contractEnd.yaml#/components/schemas/contractEnd
+          x-edifact-segment:
+          - SG4.IDE+24.DTM+93
+    PI_55242__masterData__SUM_TIME_SERIES:
+      type: object
+      properties:
+        meteringPointId:
+          $ref: ../../../bo4e-en/fields/bo/SumTimeSeries/meteringPointId.yaml#/components/schemas/meteringPointId
+          x-edifact-segment:
+          - SG4.IDE+24.SG5.LOC+Z15
+      required:
+      - meteringPointId

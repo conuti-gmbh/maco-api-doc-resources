@@ -61,6 +61,9 @@ components:
         serialnummer:
           $ref: >-
             ../fields/bo/Zaehler/serialnummer.yaml#/components/schemas/serialnummer
+        serialnummern:
+          $ref: >-
+            ../fields/bo/Zaehler/serialnummern.yaml#/components/schemas/serialnummern
         geraetemerkmal:
           $ref: >-
             ../fields/bo/Zaehler/geraetemerkmal.yaml#/components/schemas/geraetemerkmal

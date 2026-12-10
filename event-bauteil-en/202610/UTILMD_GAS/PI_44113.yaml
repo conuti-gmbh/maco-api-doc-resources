@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: PI_44113
   version: '202610'
-  x-bo4e-schema-version: 1.7.8
-  x-bo4e-schema-sha: a4f202d62930c69acd327622abf92da121d3a12e
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bo4e-schema-version: 1.8.9
+  x-bo4e-schema-sha: 55ce76d80540ca6dadef91d5715a9bf227eb2e9c
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     PI_44113:
@@ -23,10 +23,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PI_44113__masterData__METERING_LOCATION'
-        METERING_POINT_OPERATION_CONTRACT:
-          type: array
-          items:
-            $ref: '#/components/schemas/PI_44113__masterData__METERING_POINT_OPERATION_CONTRACT'
         GRID_ACCESS_CONTRACT:
           type: array
           items:
@@ -195,31 +191,6 @@ components:
           $ref: ../../../bo4e-en/fields/bo/MarketParticipant/subContracted.yaml#/components/schemas/subContracted
           x-edifact-segment:
           - SG4.IDE+24.SG8.SEQ+Z18.SG10.CCI+++ZB3.CAV+Z91
-    PI_44113__masterData__METERING_POINT_OPERATION_CONTRACT:
-      type: object
-      properties:
-        locationId:
-          $ref: ../../../bo4e-en/fields/bo/Contract/locationId.yaml#/components/schemas/locationId
-          x-edifact-segment:
-          - SG4.IDE+24.SG6.RFF+Z19
-        locationType:
-          $ref: ../../../bo4e-en/fields/bo/Contract/locationType.yaml#/components/schemas/locationType
-          x-edifact-segment:
-          - SG4.IDE+24.SG6.RFF+Z19
-        contractConditions:
-          $ref: '#/components/schemas/PI_44113__masterData__METERING_POINT_OPERATION_CONTRACT__contractConditions'
-    PI_44113__masterData__METERING_POINT_OPERATION_CONTRACT__contractConditions:
-      type: object
-      properties:
-        plannedScheduledReading:
-          $ref: '#/components/schemas/PI_44113__masterData__METERING_POINT_OPERATION_CONTRACT__contractConditions__plannedScheduledReading'
-    PI_44113__masterData__METERING_POINT_OPERATION_CONTRACT__contractConditions__plannedScheduledReading:
-      type: object
-      properties:
-        readingPeriod:
-          $ref: ../../../bo4e-en/fields/com/TimePeriod/readingPeriod.yaml#/components/schemas/readingPeriod
-          x-edifact-segment:
-          - SG4.IDE+24.SG6.RFF+Z19.DTM+752
     PI_44113__masterData__GRID_ACCESS_CONTRACT:
       type: object
       properties:
