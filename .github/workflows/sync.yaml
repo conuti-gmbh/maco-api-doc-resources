@@ -67,7 +67,7 @@ jobs:
           ID_RSA: ${{ secrets.ID_RSA }}
         run: |
           if [ -z "${ID_RSA}" ]; then
-            echo "::error::ID_RSA secret is empty — templater image build + private checkouts will fail." >&2
+            echo "::error::ID_RSA secret is empty — templater setup + private checkouts will fail." >&2
             exit 1
           fi
           key_file="${RUNNER_TEMP}/templater_id_rsa"
