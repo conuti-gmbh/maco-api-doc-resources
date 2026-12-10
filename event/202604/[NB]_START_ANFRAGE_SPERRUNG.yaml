@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: '[NB] START_ANFRAGE_SPERRUNG'
   version: '202604'
-  x-bpmn-source-sha: 0d076b33
-  x-bo4e-schema-version: 1.7.8
-  x-templater-sha: 41b3eb8c66d69f8953cbfe2ce874d41618f10ca0
+  x-bpmn-source-sha: 8a1ee1ec
+  x-bo4e-schema-version: 1.8.9
+  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
 components:
   schemas:
     '[NB] START_ANFRAGE_SPERRUNG':

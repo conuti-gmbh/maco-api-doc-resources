@@ -25176,6 +25176,8 @@ components:
           $ref: '#/components/schemas/field.Bilanzkreis.prioritaet'
         versionStruktur:
           $ref: '#/components/schemas/field.Bilanzkreis.versionStruktur'
+        verwendungszweckBilanzkreis:
+          $ref: '#/components/schemas/field.Bilanzkreis.verwendungszweckBilanzkreis'
       title: Bilanzkreis
       type: object
     bo.Energiemenge:
@@ -25184,8 +25186,12 @@ components:
       properties:
         beginndatum:
           $ref: '#/components/schemas/field.Energiemenge.beginndatum'
+        beginnmonat:
+          $ref: '#/components/schemas/field.Energiemenge.beginnmonat'
         bilanzierungsdatum:
           $ref: '#/components/schemas/field.Energiemenge.bilanzierungsdatum'
+        bilanzierungsmonat:
+          $ref: '#/components/schemas/field.Energiemenge.bilanzierungsmonat'
         boTyp:
           $ref: '#/components/schemas/field.Energiemenge.boTyp'
         enddatum:
@@ -25489,6 +25495,8 @@ components:
           $ref: '#/components/schemas/field.Marktteilnehmer.bankverbindung'
         bilanzkreis:
           $ref: '#/components/schemas/field.Marktteilnehmer.bilanzkreis'
+        bilanzkreise:
+          $ref: '#/components/schemas/field.Marktteilnehmer.bilanzkreise'
         boTyp:
           $ref: '#/components/schemas/field.Marktteilnehmer.boTyp'
         downloadlinkZertifikat:
@@ -25755,6 +25763,8 @@ components:
           $ref: '#/components/schemas/field.Rechnung.versionStruktur'
         vorausgezahlt:
           $ref: '#/components/schemas/field.Rechnung.vorausgezahlt'
+        vorauszahlungen:
+          $ref: '#/components/schemas/field.Rechnung.vorauszahlungen'
         vorlaeufigerAbrechnungszeitraum:
           $ref: '#/components/schemas/field.Rechnung.vorlaeufigerAbrechnungszeitraum'
         zuZahlen:
@@ -25778,6 +25788,8 @@ components:
           $ref: '#/components/schemas/field.Reklamation.lokationsTyp'
         obiskennzahl:
           $ref: '#/components/schemas/field.Reklamation.obiskennzahl'
+        obiskennzahlen:
+          $ref: '#/components/schemas/field.Reklamation.obiskennzahlen'
         reklamationsgrund:
           $ref: '#/components/schemas/field.Reklamation.reklamationsgrund'
         reklamationsgrundBemerkung:
@@ -25968,6 +25980,8 @@ components:
           $ref: '#/components/schemas/field.Summenzeitreihe.versionZeitreihe'
         zaehlpunktId:
           $ref: '#/components/schemas/field.Summenzeitreihe.zaehlpunktId'
+        zeitreihenart:
+          $ref: '#/components/schemas/field.Summenzeitreihe.zeitreihenart'
         zeitreihenprodukt:
           $ref: '#/components/schemas/field.Summenzeitreihe.zeitreihenprodukt'
         zeitreihentyp:
@@ -26319,6 +26333,8 @@ components:
           $ref: '#/components/schemas/field.Zaehler.messwerterfassung'
         serialnummer:
           $ref: '#/components/schemas/field.Zaehler.serialnummer'
+        serialnummern:
+          $ref: '#/components/schemas/field.Zaehler.serialnummern'
         sparte:
           $ref: '#/components/schemas/field.Zaehler.sparte'
         tarifart:
@@ -26438,6 +26454,8 @@ components:
       - START_ANFORDERUNG_VON_WERTEN
       - START_REKLAMATION_VON_WERTEN
       - START_ABO_PROFILE
+      - START_ANFRAGE_RE_MSB
+      - START_ANFRAGE_MESSWERTE
       title: EventName
       type: string
     cdoc.Message:
@@ -26550,6 +26568,8 @@ components:
           $ref: '#/components/schemas/field.Transaktionsdaten.absender'
         abtretungserklaerung:
           $ref: '#/components/schemas/field.Transaktionsdaten.abtretungserklaerung'
+        allokationslisteFertigstellungsdatum:
+          $ref: '#/components/schemas/field.Transaktionsdaten.allokationslisteFertigstellungsdatum'
         anfrageReferenz:
           $ref: '#/components/schemas/field.Transaktionsdaten.anfrageReferenz'
         anfragereferenznummer:
@@ -26622,6 +26642,8 @@ components:
           $ref: '#/components/schemas/field.Transaktionsdaten.empfaenger'
         enddatum:
           $ref: '#/components/schemas/field.Transaktionsdaten.enddatum'
+        endeNaechstmoeglicherTermin:
+          $ref: '#/components/schemas/field.Transaktionsdaten.endeNaechstmoeglicherTermin'
         endezumtermin:
           $ref: '#/components/schemas/field.Transaktionsdaten.endezumtermin'
         ergaenzteMarktlokation:
@@ -27370,6 +27392,8 @@ components:
           $ref: '#/components/schemas/field.Geraeteeigenschaften.modemKennungIMSI'
         serialnummer:
           $ref: '#/components/schemas/field.Geraeteeigenschaften.serialnummer'
+        serialnummern:
+          $ref: '#/components/schemas/field.Geraeteeigenschaften.serialnummern'
         simKartenNummer:
           $ref: '#/components/schemas/field.Geraeteeigenschaften.simKartenNummer'
         tkProvider:
@@ -27908,6 +27932,8 @@ components:
           $ref: '#/components/schemas/field.StatusmitteilungPosition.begruendung'
         begruendungText:
           $ref: '#/components/schemas/field.StatusmitteilungPosition.begruendungText'
+        bilanzierungsbeginn:
+          $ref: '#/components/schemas/field.StatusmitteilungPosition.bilanzierungsbeginn'
         dokumentenreferenznummer:
           $ref: '#/components/schemas/field.StatusmitteilungPosition.dokumentenreferenznummer'
         enddatum:
@@ -27954,6 +27980,8 @@ components:
           $ref: '#/components/schemas/field.StatusmitteilungPosition.statusVeraenderungsZeitpunkt'
         statusanlass:
           $ref: '#/components/schemas/field.StatusmitteilungPosition.statusanlass'
+        versionZeitreihe:
+          $ref: '#/components/schemas/field.StatusmitteilungPosition.versionZeitreihe'
         vertragsende:
           $ref: '#/components/schemas/field.StatusmitteilungPosition.vertragsende'
         verwendungAb:
@@ -28105,6 +28133,18 @@ components:
         zweck:
           $ref: '#/components/schemas/field.Verwendungszweck.zweck'
       title: Verwendungszweck
+      type: object
+    com.Vorauszahlung:
+      properties:
+        datumVorgaengerrechnung:
+          $ref: '#/components/schemas/field.Vorauszahlung.datumVorgaengerrechnung'
+        referenzVorgaengerrechnung:
+          $ref: '#/components/schemas/field.Vorauszahlung.referenzVorgaengerrechnung'
+        waehrung:
+          $ref: '#/components/schemas/field.Vorauszahlung.waehrung'
+        wert:
+          $ref: '#/components/schemas/field.Vorauszahlung.wert'
+      title: Vorauszahlung
       type: object
     com.Zaehlwerk:
       properties:
@@ -28763,7 +28803,7 @@ components:
     enum.Berechnungsmethode:
       description: Berechnungsmethode
       enum:
-      - 24H_MITTELWERT
+      - MITTELWERT_24H
       - VOM_ANBIETER_ZUR_VERFUEGUNG_GESTELLTE_AEQUIVALENTE_TAGESMITTELTEMPERATUR
       - AEQUIVALENTE_TAGESMITTELTEMPERATUR
       title: Berechnungsmethode
@@ -29270,7 +29310,7 @@ components:
       - KORREKTER_PREIS_IN_RECHNUNG_ABGERECHNET
       - GUELTIGES_PREISBLATT_BLINDARBEIT_VERSENDET
       - KORREKTE_ARTIKEL_ID_IST_ANGEGEBEN
-      - RECHNUNG_BREGRUENDET_KORREKT
+      - RECHNUNG_BEGRUENDET_KORREKT
       - KORREKTE_ARTIKEL_ID_FUER_ABRECHNUNG_STORNIERTER_SPERRAUFTRAG_ANGEGEBEN
       - ABRECHNUNG_BLINDARBEIT_SPARTE_GAS_NICHT_RELEVANT
       - SONSTIGES
@@ -30625,6 +30665,7 @@ components:
       - SONDERAUSSTATTUNG
       - WASSERZAEHLER
       - MODERNEMESSEINRICHTUNG
+      - MESSEINRICHTUNG_REGISTRIERENDE_LEISTUNGSMESSUNG_MSBG
       title: Zaehlertyp
       type: string
     enum.ZaehlertypSpezifikation:
@@ -30635,6 +30676,8 @@ components:
       - SONSTIGER_EHZ
       - MME_STANDARD
       - MME_MEDA
+      - MRL_CLS_MODUL
+      - MRL_LMN_MODUL
       title: ZaehlertypSpezifikation
       type: string
     enum.ZaehlzeitdefinitionTyp:
@@ -30670,6 +30713,13 @@ components:
       - JAHR
       title: Zeiteinheit
       type: string
+    enum.Zeitreihenart:
+      description: Art der Zeitreihe
+      enum:
+      - SUMMENZEITREIHE
+      - UEBERFUEHRUNGSZEITREIHE
+      title: Zeitreihenart
+      type: string
     enum.Zeitreihentyp:
       enum:
       - EGS
@@ -30685,7 +30735,6 @@ components:
       - BAS
       - DBA
       - DZR
-      - DZÜ
       - FPE
       - FPI
       - SRE
@@ -37495,6 +37544,9 @@ components:
       default: '1'
       description: versionStruktur
       type: string
+    field.Bilanzkreis.verwendungszweckBilanzkreis:
+      $ref: '#/components/schemas/enum.VerwendungszweckBilanzkreis'
+      description: Verwendungszweck des Bilanzkreises
     field.DatenDerBeteiligtenMarktrolle.bilanzierungsbeginn:
       description: Bilanzierungsbeginn
       format: date-time
@@ -37558,9 +37610,15 @@ components:
       description: beginndatum
       format: date-time
       type: string
+    field.Energiemenge.beginnmonat:
+      description: Beginnmonat
+      type: string
     field.Energiemenge.bilanzierungsdatum:
       description: bilanzierungsdatum
       format: date-time
+      type: string
+    field.Energiemenge.bilanzierungsmonat:
+      description: Bilanzierungsmonat
       type: string
     field.Energiemenge.boTyp:
       $ref: '#/components/schemas/enum.BOTyp'
@@ -37809,6 +37867,11 @@ components:
     field.Geraeteeigenschaften.serialnummer:
       description: serialnummer
       type: string
+    field.Geraeteeigenschaften.serialnummern:
+      description: serialnummern
+      items:
+        type: string
+      type: array
     field.Geraeteeigenschaften.simKartenNummer:
       description: SIM-Kartennummer
       type: string
@@ -38363,6 +38426,12 @@ components:
     field.Marktteilnehmer.bilanzkreis:
       description: Bilanzkreis
       type: string
+    field.Marktteilnehmer.bilanzkreise:
+      description: Bilanzkreise
+      items:
+        $ref: '#/components/schemas/bo.Bilanzkreis'
+      nullable: true
+      type: array
     field.Marktteilnehmer.boTyp:
       $ref: '#/components/schemas/enum.BOTyp'
       default: MARKTTEILNEHMER
@@ -39039,6 +39108,12 @@ components:
     field.Rechnung.vorausgezahlt:
       $ref: '#/components/schemas/com.Betrag'
       description: Die Summe evtl. vorausgezahlter Beträge, z.B. Abschläge. Angabe als Bruttowert. Details Betrag
+    field.Rechnung.vorauszahlungen:
+      description: Vorauszahlungen
+      items:
+        $ref: '#/components/schemas/com.Vorauszahlung'
+      nullable: true
+      type: array
     field.Rechnung.vorlaeufigerAbrechnungszeitraum:
       $ref: '#/components/schemas/com.Zeitraum'
     field.Rechnung.zuZahlen:
@@ -39105,6 +39180,11 @@ components:
     field.Reklamation.obiskennzahl:
       description: OBIS-Kennzahl
       type: string
+    field.Reklamation.obiskennzahlen:
+      description: OBIS-Kennzahlen
+      items:
+        type: string
+      type: array
     field.Reklamation.reklamationsgrund:
       $ref: '#/components/schemas/enum.Reklamationsgrund'
       description: Hier wird für die Reklamation von Werten der Reklamationsgrund angegeben.
@@ -39473,6 +39553,10 @@ components:
     field.StatusmitteilungPosition.begruendungText:
       description: Begruendung
       type: string
+    field.StatusmitteilungPosition.bilanzierungsbeginn:
+      description: bilanzierungsbeginn
+      format: date-time
+      type: string
     field.StatusmitteilungPosition.dokumentenreferenznummer:
       description: Dokumentenreferenznummer
       type: string
@@ -39542,6 +39626,9 @@ components:
       type: string
     field.StatusmitteilungPosition.statusanlass:
       $ref: '#/components/schemas/enum.Statusanlass'
+    field.StatusmitteilungPosition.versionZeitreihe:
+      description: Version der Zeitreihe
+      type: string
     field.StatusmitteilungPosition.vertragsende:
       description: vertragsende
       format: date-time
@@ -39682,6 +39769,9 @@ components:
     field.Summenzeitreihe.zaehlpunktId:
       description: ID des Zaehlpunkts
       type: string
+    field.Summenzeitreihe.zeitreihenart:
+      $ref: '#/components/schemas/enum.Zeitreihenart'
+      description: Art der Zeitreihe
     field.Summenzeitreihe.zeitreihenprodukt:
       description: Liste der Zeitreihenprodukte
       items:
@@ -39712,7 +39802,8 @@ components:
       type: number
     field.Tagesmitteltemperatur.begrenzungstemperatur:
       description: Begrenzungstemperatur
-      type: string
+      format: float
+      type: number
     field.Tagesmitteltemperatur.berechnungTagesmitteltemperatur:
       $ref: '#/components/schemas/enum.Berechnungsmethode'
     field.Tagesparameter.dienstanbieter:
@@ -40022,6 +40113,10 @@ components:
     field.Transaktionsdaten.abtretungserklaerung:
       $ref: '#/components/schemas/com.Abtretungserklaerung'
       description: Link zur Abtretungserklärung / Vollmacht vom Kunden / ORDERS FTX+Z13
+    field.Transaktionsdaten.allokationslisteFertigstellungsdatum:
+      description: Fertigstellungsdatum der Allokationsliste
+      format: date-time
+      type: string
     field.Transaktionsdaten.anfrageReferenz:
       description: Beantragungsnummer / RFF+AGI
       type: string
@@ -40145,6 +40240,10 @@ components:
       description: Endedatum oder -zeitpunkt, spätestes/r / DTM+472
       format: date-time
       type: string
+    field.Transaktionsdaten.endeNaechstmoeglicherTermin:
+      description: Ende zum nächstmöglichen Termin / DTM+471
+      format: date-time
+      type: string
     field.Transaktionsdaten.endezumtermin:
       description: Kündigungsdatum / DTM+471
       format: date-time
@@ -40204,7 +40303,7 @@ components:
       type: string
     field.Transaktionsdaten.listennummer:
       description: Listennummer
-      type: integer
+      type: string
     field.Transaktionsdaten.lokationsId:
       description: Referenz auf die Lokation / LOC
       type: string
@@ -40545,6 +40644,20 @@ components:
         $ref: '#/components/schemas/enum.VerwendungszweckValue'
       nullable: true
       type: array
+    field.Vorauszahlung.datumVorgaengerrechnung:
+      description: Datum der Vorgängerrechnung der Vorauszahlung
+      format: date-time
+      type: string
+    field.Vorauszahlung.referenzVorgaengerrechnung:
+      description: Referenz auf die Vorgängerrechnung der Vorauszahlung
+      type: string
+    field.Vorauszahlung.waehrung:
+      $ref: '#/components/schemas/enum.Waehrungseinheit'
+      description: Währung der Vorauszahlung
+    field.Vorauszahlung.wert:
+      description: Gibt den Betrag der Vorauszahlung an.
+      format: float
+      type: number
     field.WerteNachTyp2.aenderungsmoeglichkeitKonfiguration:
       $ref: '#/components/schemas/enum.AenderungsmoeglichkeitKonfiguration'
     field.WerteNachTyp2.aussteller:
@@ -40626,6 +40739,11 @@ components:
     field.Zaehler.serialnummer:
       description: serialnummer
       type: string
+    field.Zaehler.serialnummern:
+      description: serialnummern
+      items:
+        type: string
+      type: array
     field.Zaehler.sparte:
       $ref: '#/components/schemas/enum.Sparte'
       description: Strom oder Gas.

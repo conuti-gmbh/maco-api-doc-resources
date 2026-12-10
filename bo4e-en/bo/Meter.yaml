@@ -60,6 +60,9 @@ components:
         serialNumber:
           $ref: >-
             ../fields/bo/Meter/serialNumber.yaml#/components/schemas/serialNumber
+        serialNumbers:
+          $ref: >-
+            ../fields/bo/Meter/serialNumbers.yaml#/components/schemas/serialNumbers
         deviceAttribute:
           $ref: >-
             ../fields/bo/Meter/deviceAttribute.yaml#/components/schemas/deviceAttribute

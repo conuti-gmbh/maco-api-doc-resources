@@ -24987,6 +24987,8 @@ components:
       example:
         $ref: https://raw.githubusercontent.com/conuti-gmbh/bo4e-schema-en/main/docs/examples/bo/BalancingGroup.json
       properties:
+        balancingGroupPurpose:
+          $ref: '#/components/schemas/field.BalancingGroup.balancingGroupPurpose'
         boType:
           $ref: '#/components/schemas/field.BalancingGroup.boType'
         designation:
@@ -25128,6 +25130,8 @@ components:
           $ref: '#/components/schemas/field.Complaint.measurementValueRequestPeriod'
         obisNumber:
           $ref: '#/components/schemas/field.Complaint.obisNumber'
+        obisNumbers:
+          $ref: '#/components/schemas/field.Complaint.obisNumbers'
         structureVersion:
           $ref: '#/components/schemas/field.Complaint.structureVersion'
       required:
@@ -25275,8 +25279,12 @@ components:
       properties:
         balancingDate:
           $ref: '#/components/schemas/field.EnergyQuantity.balancingDate'
+        balancingMonth:
+          $ref: '#/components/schemas/field.EnergyQuantity.balancingMonth'
         beginDate:
           $ref: '#/components/schemas/field.EnergyQuantity.beginDate'
+        beginMonth:
+          $ref: '#/components/schemas/field.EnergyQuantity.beginMonth'
         boType:
           $ref: '#/components/schemas/field.EnergyQuantity.boType'
         completionDate:
@@ -25387,6 +25395,8 @@ components:
           $ref: '#/components/schemas/field.Invoice.predecessorInvoiceDate'
         prepaid:
           $ref: '#/components/schemas/field.Invoice.prepaid'
+        prepayments:
+          $ref: '#/components/schemas/field.Invoice.prepayments'
         priceGridOperatorCodeNumber:
           $ref: '#/components/schemas/field.Invoice.priceGridOperatorCodeNumber'
         processingDate:
@@ -25601,6 +25611,8 @@ components:
           $ref: '#/components/schemas/field.MarketParticipant.balancingGroup'
         balancingGroupPurpose:
           $ref: '#/components/schemas/field.MarketParticipant.balancingGroupPurpose'
+        balancingGroups:
+          $ref: '#/components/schemas/field.MarketParticipant.balancingGroups'
         bankAccount:
           $ref: '#/components/schemas/field.MarketParticipant.bankAccount'
         boType:
@@ -25718,6 +25730,8 @@ components:
           $ref: '#/components/schemas/field.Meter.sector'
         serialNumber:
           $ref: '#/components/schemas/field.Meter.serialNumber'
+        serialNumbers:
+          $ref: '#/components/schemas/field.Meter.serialNumbers'
         structureVersion:
           $ref: '#/components/schemas/field.Meter.structureVersion'
         tariffType:
@@ -26063,6 +26077,8 @@ components:
           $ref: '#/components/schemas/field.SumTimeSeries.responsibleMarketRole'
         structureVersion:
           $ref: '#/components/schemas/field.SumTimeSeries.structureVersion'
+        timeSeriesKind:
+          $ref: '#/components/schemas/field.SumTimeSeries.timeSeriesKind'
         timeSeriesProduct:
           $ref: '#/components/schemas/field.SumTimeSeries.timeSeriesProduct'
         timeSeriesType:
@@ -26459,6 +26475,8 @@ components:
       - START_REQUEST_OF_VALUES
       - START_COMPLAINT_OF_VALUES
       - START_SUBSCRIPTION_PROFILE
+      - START_REQUEST_RE_MSB
+      - START_INQUIRY_MEASURED_VALUES
       title: EventName
       type: string
     cdoc.MasterData:
@@ -26565,6 +26583,8 @@ components:
       properties:
         acceptanceDate:
           $ref: '#/components/schemas/field.TransactionData.acceptanceDate'
+        allocationListCompletionDate:
+          $ref: '#/components/schemas/field.TransactionData.allocationListCompletionDate'
         amount:
           $ref: '#/components/schemas/field.TransactionData.amount'
         apiIdentifier:
@@ -26609,6 +26629,8 @@ components:
           $ref: '#/components/schemas/field.TransactionData.documentNumber'
         endAtDate:
           $ref: '#/components/schemas/field.TransactionData.endAtDate'
+        endAtNextPossibleDate:
+          $ref: '#/components/schemas/field.TransactionData.endAtNextPossibleDate'
         endDate:
           $ref: '#/components/schemas/field.TransactionData.endDate'
         errorDescription:
@@ -27204,6 +27226,8 @@ components:
           $ref: '#/components/schemas/field.DeviceProperties.modemIdentifierIMSI'
         serialNumber:
           $ref: '#/components/schemas/field.DeviceProperties.serialNumber'
+        serialNumbers:
+          $ref: '#/components/schemas/field.DeviceProperties.serialNumbers'
         simCardNumber:
           $ref: '#/components/schemas/field.DeviceProperties.simCardNumber'
         telecommunicationsProvider:
@@ -27920,6 +27944,18 @@ components:
           $ref: '#/components/schemas/field.PositionSurchargeDiscount.surchargeDiscountValue'
       title: PositionSurchargeDiscount
       type: object
+    com.Prepayment:
+      properties:
+        currency:
+          $ref: '#/components/schemas/field.Prepayment.currency'
+        predecessorInvoiceDate:
+          $ref: '#/components/schemas/field.Prepayment.predecessorInvoiceDate'
+        referencePredecessorInvoice:
+          $ref: '#/components/schemas/field.Prepayment.referencePredecessorInvoice'
+        value:
+          $ref: '#/components/schemas/field.Prepayment.value'
+      title: Prepayment
+      type: object
     com.Price:
       properties:
         amount:
@@ -28110,6 +28146,8 @@ components:
       type: object
     com.StatusNotificationPosition:
       properties:
+        balancingStart:
+          $ref: '#/components/schemas/field.StatusNotificationPosition.balancingStart'
         completionDate:
           $ref: '#/components/schemas/field.StatusNotificationPosition.completionDate'
         contactPerson:
@@ -28184,6 +28222,8 @@ components:
           $ref: '#/components/schemas/field.StatusNotificationPosition.statusObject'
         statusOccasion:
           $ref: '#/components/schemas/field.StatusNotificationPosition.statusOccasion'
+        timeSeriesVersion:
+          $ref: '#/components/schemas/field.StatusNotificationPosition.timeSeriesVersion'
         usageFrom:
           $ref: '#/components/schemas/field.StatusNotificationPosition.usageFrom'
         usageTo:
@@ -28642,7 +28682,7 @@ components:
       type: string
     enum.ComputationMethod:
       enum:
-      - 24H_AVERAGE
+      - AVERAGE_24H
       - EQUIVALENT_DAILY_AVERAGE_TEMPERATURE_PROVIDED_BY_SUPPLIER
       - EQUIVALENT_DAILY_AVERAGE_TEMPERATURE
       title: ComputationMethod
@@ -29643,6 +29683,7 @@ components:
       - SPECIAL_EQUIPMENT
       - WATER_METER
       - MODERN_METERING_DEVICE_TYPE
+      - METERING_DEVICE_REGISTERING_POWER_MEASUREMENT_MSBG
       title: MeterType
       type: string
     enum.MeterTypeSpecification:
@@ -29652,6 +29693,8 @@ components:
       - OTHER_EHZ
       - MME_STANDARD
       - MME_MEDA
+      - MRL_CLS_MODULE
+      - MRL_LMN_MODULE
       title: MeterTypeSpecification
       type: string
     enum.MeteringTechnicalClassification:
@@ -30409,6 +30452,12 @@ components:
       - STORAGE
       title: TechnicalResourceType
       type: string
+    enum.TimeSeriesKind:
+      enum:
+      - SUM_TIME_SERIES
+      - TRANSFER_TIME_SERIES
+      title: TimeSeriesKind
+      type: string
     enum.TimeSeriesType:
       enum:
       - EGS
@@ -30424,7 +30473,6 @@ components:
       - BAS
       - DBA
       - DZR
-      - DZÜ
       - FPE
       - FPI
       - SRE
@@ -30855,7 +30903,7 @@ components:
           properties:
             eventname:
               const: START_ANFRAGE_MESSWERTE
-              default: START_ANFRAGE_MESSWERTE
+              default: START_INQUIRY_MEASURED_VALUES
               type: string
             processId:
               type: string
@@ -36736,6 +36784,8 @@ components:
       $ref: '#/components/schemas/enum.TimeSeriesType'
     field.Balancing.validityPeriod:
       $ref: '#/components/schemas/com.TimePeriod'
+    field.BalancingGroup.balancingGroupPurpose:
+      $ref: '#/components/schemas/enum.BalancingGroupPurpose'
     field.BalancingGroup.boType:
       $ref: '#/components/schemas/enum.BOType'
       default: BILANZKREIS
@@ -36956,6 +37006,10 @@ components:
       $ref: '#/components/schemas/com.TimePeriod'
     field.Complaint.obisNumber:
       type: string
+    field.Complaint.obisNumbers:
+      items:
+        type: string
+      type: array
     field.Complaint.structureVersion:
       default: '1'
       type: string
@@ -37170,7 +37224,8 @@ components:
     field.DailyAverageTemperature.dailyAverageTemperatureCalculation:
       $ref: '#/components/schemas/enum.ComputationMethod'
     field.DailyAverageTemperature.limitingTemperature:
-      type: string
+      format: float
+      type: number
     field.DailyAverageTemperature.shareA:
       format: float
       type: number
@@ -37256,6 +37311,10 @@ components:
       type: string
     field.DeviceProperties.serialNumber:
       type: string
+    field.DeviceProperties.serialNumbers:
+      items:
+        type: string
+      type: array
     field.DeviceProperties.simCardNumber:
       type: string
     field.DeviceProperties.telecommunicationsProvider:
@@ -37399,8 +37458,12 @@ components:
     field.EnergyQuantity.balancingDate:
       format: date-time
       type: string
+    field.EnergyQuantity.balancingMonth:
+      type: string
     field.EnergyQuantity.beginDate:
       format: date-time
+      type: string
+    field.EnergyQuantity.beginMonth:
       type: string
     field.EnergyQuantity.boType:
       $ref: '#/components/schemas/enum.BOType'
@@ -37644,6 +37707,11 @@ components:
       type: string
     field.Invoice.prepaid:
       $ref: '#/components/schemas/com.Amount'
+    field.Invoice.prepayments:
+      items:
+        $ref: '#/components/schemas/com.Prepayment'
+      nullable: true
+      type: array
     field.Invoice.priceGridOperatorCodeNumber:
       type: string
     field.Invoice.processingDate:
@@ -38006,6 +38074,11 @@ components:
       type: string
     field.MarketParticipant.balancingGroupPurpose:
       $ref: '#/components/schemas/enum.BalancingGroupPurpose'
+    field.MarketParticipant.balancingGroups:
+      items:
+        $ref: '#/components/schemas/bo.BalancingGroup'
+      nullable: true
+      type: array
     field.MarketParticipant.bankAccount:
       items:
         $ref: '#/components/schemas/com.BankAccount'
@@ -38266,6 +38339,10 @@ components:
       $ref: '#/components/schemas/enum.Sector'
     field.Meter.serialNumber:
       type: string
+    field.Meter.serialNumbers:
+      items:
+        type: string
+      type: array
     field.Meter.structureVersion:
       default: '1'
       type: string
@@ -38742,6 +38819,16 @@ components:
     field.PositionSurchargeDiscount.surchargeDiscountValue:
       format: float
       type: number
+    field.Prepayment.currency:
+      $ref: '#/components/schemas/enum.CurrencyUnit'
+    field.Prepayment.predecessorInvoiceDate:
+      format: date-time
+      type: string
+    field.Prepayment.referencePredecessorInvoice:
+      type: string
+    field.Prepayment.value:
+      format: float
+      type: number
     field.Price.amount:
       type: integer
     field.Price.maximumAmount:
@@ -38998,6 +39085,9 @@ components:
     field.StatusNotification.structureVersion:
       default: '1'
       type: string
+    field.StatusNotificationPosition.balancingStart:
+      format: date-time
+      type: string
     field.StatusNotificationPosition.completionDate:
       format: date-time
       type: string
@@ -39084,6 +39174,8 @@ components:
       $ref: '#/components/schemas/enum.StatusObject'
     field.StatusNotificationPosition.statusOccasion:
       $ref: '#/components/schemas/enum.StatusOccasion'
+    field.StatusNotificationPosition.timeSeriesVersion:
+      type: string
     field.StatusNotificationPosition.usageFrom:
       format: date-time
       type: string
@@ -39154,6 +39246,8 @@ components:
     field.SumTimeSeries.structureVersion:
       default: '1'
       type: string
+    field.SumTimeSeries.timeSeriesKind:
+      $ref: '#/components/schemas/enum.TimeSeriesKind'
     field.SumTimeSeries.timeSeriesProduct:
       items:
         $ref: '#/components/schemas/com.TimeSeriesProduct'
@@ -39540,6 +39634,9 @@ components:
     field.TransactionData.acceptanceDate:
       format: date-time
       type: string
+    field.TransactionData.allocationListCompletionDate:
+      format: date-time
+      type: string
     field.TransactionData.amount:
       $ref: '#/components/schemas/com.Quantity'
     field.TransactionData.apiIdentifier:
@@ -39594,6 +39691,9 @@ components:
     field.TransactionData.endAtDate:
       format: date-time
       type: string
+    field.TransactionData.endAtNextPossibleDate:
+      format: date-time
+      type: string
     field.TransactionData.endDate:
       format: date-time
       type: string
@@ -39624,7 +39724,7 @@ components:
     field.TransactionData.justification:
       type: string
     field.TransactionData.listNumber:
-      type: integer
+      type: string
     field.TransactionData.locationId:
       type: string
     field.TransactionData.locationType:
