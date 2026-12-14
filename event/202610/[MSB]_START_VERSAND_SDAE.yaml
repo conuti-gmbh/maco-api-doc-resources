@@ -2,9 +2,9 @@ openapi: 3.1.0
 info:
   title: '[MSB] START_VERSAND_SDAE'
   version: '202610'
-  x-bpmn-source-sha: bd573a1a
+  x-bpmn-source-sha: b1a5425e
   x-bo4e-schema-version: 1.8.9
-  x-templater-sha: 3b247b68d6f243904443a34502bc4ff378529a07
+  x-templater-sha: 6241d435f0a1815e20db10cd35e06584970f87fb
 components:
   schemas:
     '[MSB] START_VERSAND_SDAE':
